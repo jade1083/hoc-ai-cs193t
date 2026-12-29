@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS193T buổi 1 tiếng Việt</title>
+<meta name="claude:search" content="Trang tự học tiếng Việt về cách chatbot AI hoạt động, kể lại buổi 1 khóa Stanford CS193T Thinking with AI. Có mô phỏng đoán từ tiếp theo, nội dung bài giảng theo từng phần, câu chuyện ghi nhớ sáu chặng, bảng khái niệm dễ nhầm, từ điển Anh Việt và câu hỏi tự kiểm tra. Nền xanh dương, trắng, vàng.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+h3{font-size:21px;font-weight:800}
+p{margin:.7em 0;max-width:68ch}
+a{color:var(--blue)}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}
+.hero a{color:#fff}
+.sim{margin-top:28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px}
+.say{font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.25;margin:0 0 18px}
+.say u{text-decoration-color:var(--yel);text-decoration-thickness:4px;text-underline-offset:6px}
+.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{font:600 15px/1.3 inherit;font-family:inherit;min-height:44px;padding:8px 14px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#111318}
+.sim label{display:block;margin-top:18px;font-weight:600;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--yel);margin:0}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-bottom:10px;font-weight:600}
+.bar i{display:block;height:34px;background:#fff;border-radius:3px;min-width:3px;transition:width .3s}
+.bar:first-child i,.bar.top i{background:var(--yel)}.bar:first-child:not(.top) i{background:#fff}
+.bar b{text-align:right}
+.small{font-size:14px;line-height:1.5}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:22px;padding:0 max(5vw,16px)}
+.scroll{overflow-x:auto}.scroll a{flex:none;padding:12px 0;font-weight:600;font-size:15px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+section.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+section.p>div>:first-child{margin-top:0}
+.t{font-size:14px;display:inline-block;margin-top:6px}
+.key{background:var(--soft);padding:12px 16px;border-radius:4px;font-weight:600}
+li{margin:.35em 0}ul,ol{padding-left:1.3em;max-width:68ch}
+.b2{background:var(--soft)}
+.one{font-size:clamp(24px,3.6vw,36px);line-height:1.3;font-weight:800;max-width:26ch;margin:18px 0 0}
+.line{list-style:none;padding:0;margin:26px 0 0;max-width:none;border-left:8px solid var(--blue)}
+.line li{position:relative;margin:0;padding:0 0 26px 30px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);gap:4px 24px}
+.line li:last-child{padding-bottom:0}
+.line li::before{content:"";position:absolute;left:-15px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:5px solid var(--blue)}
+.line b{font-size:19px;line-height:1.35}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}
+details p{margin:0 0 16px}
+@media(max-width:760px){.sim,section.p,.line li{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}.stack td{border:0;padding:3px 0}.stack td:first-child{font-size:18px}.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--dim);font-weight:400}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style></head><body>
+
+<header class="band hero"><div class="in">
+<h1>Chatbot AI là một cỗ máy đoán từ tiếp theo</h1>
+<p>Buổi 1 khóa “Thinking with AI” của Stanford (CS193T, thu 2026), giảng viên Cynthia Bailey. Chị thử đổi bối cảnh bên dưới: câu nói giữ nguyên, nhưng từ được đoán thay đổi hẳn.</p>
+<div class="sim"><div>
+<p class="say">“Xin chào, mời chị <u id="w">ngồi</u>…”</p>
+<div class="ch" id="ch" role="group" aria-label="Chọn bối cảnh"></div>
+<label for="temp">Nhiệt độ: <span id="tv"></span></label>
+<input type="range" id="temp" min="0.4" max="2.5" step="0.1" value="1">
+</div><div><div id="bars" aria-live="polite"></div>
+<p class="small">Khi chưa có bối cảnh, tỉ lệ 60, 30, 5, 3, 2 là số ví dụ của giảng viên. Khi có bối cảnh, bài giảng chỉ nêu từ đứng đầu lên khoảng 90 đến 95%; các số còn lại được chia để minh họa.</p></div></div>
+</div></header>
+
+<nav aria-label="Mục lục"><div class="scroll"><a href="#noi-dung">Nội dung bài giảng</a><a href="#de-nho">Hệ thống dễ nhớ</a><a href="#loi">Ba lỗi của AI</a><a href="#de-nham">Dễ nhầm</a><a href="#tu-dien">Từ điển</a><a href="#tu-kiem">Tự kiểm tra</a><a href="#thuc-hanh">Thực hành</a></div></nav>
+
+<main>
+<div class="band" id="noi-dung"><div class="in">
+<h2>Phần 1. Nội dung bài giảng</h2>
+<p>Kể lại đủ các ý theo đúng thứ tự bài giảng, bằng lời dễ hiểu, không phải bản dịch từng câu. Bấm vào mốc giờ để mở đúng đoạn đó trong video.</p>
+
+<section class="p"><div><h3>Khóa học dành cho ai</h3><a class="t" data-s="0"></a></div><div>
+<p>Khóa học dành cho tất cả mọi người, không cần biết lập trình hay kỹ thuật: sinh viên mới, người sắp đi làm, người nghiên cứu, dân kỹ thuật, dân xã hội, và cả người đang đi làm.</p>
+<p>Các khóa AI khác thường dạy cách <b>làm ra</b> AI. Khóa này dạy cách <b>dùng</b> AI hằng ngày mà vẫn giữ được tư duy và phán đoán của mình. Người mê AI hay người phản đối AI đều được chào đón, miễn là ý kiến dựa trên hiểu biết thật.</p>
+<p>Chủ đề xuyên suốt cả khóa là <b>context engineering</b>: biết cách quản lý bối cảnh mình đưa cho AI.</p></div></section>
+
+<section class="p"><div><h3>“AI” là một mục tiêu luôn di chuyển</h3><a class="t" data-s="356"></a></div><div>
+<p>Nếu thấy chữ “AI” mơ hồ thì không phải lỗi của mình. Định nghĩa rộng là khoa học làm cho máy móc thông minh. Trên thực tế, người ta gọi là AI bất cứ thứ gì máy tính làm được mà khiến mình kinh ngạc:</p>
+<ul><li><b>Thập niên 1950–60:</b> làm toán số học, đại số cơ bản.</li><li><b>1970–80:</b> chơi trò có luật đơn giản như Connect Four.</li><li><b>1990 đến 2010s:</b> tra cứu thông tin, phân loại tài liệu, thắng người ở cờ vua, cờ vây.</li><li><b>Từ 2020:</b> trò chuyện, tạo ra chữ và video như thật.</li></ul></div></section>
+
+<section class="p"><div><h3>AI trong khóa này nghĩa là gì</h3><a class="t" data-s="539"></a></div><div>
+<ul><li><b>LLM, mô hình ngôn ngữ lớn:</b> một “dấu vân tay thống kê” về cách con người dùng từ ngữ, rút ra từ lượng văn bản khổng lồ.</li><li><b>Đa phương thức (multimodal):</b> cũng là dấu vân tay ấy, nhưng gồm cả hình ảnh, âm thanh, video. ChatGPT chuyển sang dạng này từ tháng 5/2024.</li><li><b>AI tạo sinh (generative AI):</b> AI tạo ra thứ mới.</li></ul>
+<p>Khác với tạo sinh là <b>bộ phân loại (classifier)</b>: chỉ xếp cái có sẵn vào nhóm. Ví dụ mạng xã hội lọc bình luận thù ghét, hay ứng dụng nhận ra loài cây trong ảnh. Loại này vẫn được dùng rất nhiều.</p></div></section>
+
+<section class="p"><div><h3>Trò điền vào chỗ trống</h3><a class="t" data-s="774"></a></div><div>
+<p>Giảng viên cho cả lớp điền nốt câu “Welcome, please have a…”. Nhiều người chọn “seat” (ghế ngồi) nhất, rồi đến đồ uống, bánh quy. Đếm lại thành một bảng tỉ lệ, đó chính là bảng dự đoán từ tiếp theo.</p>
+<p>Bớt đi một từ rồi hỏi lại, ta có thêm một bảng nữa. Làm vậy với mọi cách cắt câu thì có vô số bảng, và các bảng ấy vô tình chứa luôn cả ngữ pháp. AI không được dạy ngữ pháp riêng, nó chỉ đoán từ.</p>
+<p><b>Token</b> là đơn vị mà AI đoán. Cứ tạm hiểu một token là một từ, dù có khi nó là một phần của từ, hoặc một cặp từ đi liền.</p></div></section>
+
+<section class="p"><div><h3>Bên trong mạng nơ-ron</h3><a class="t" data-s="1096"></a></div><div>
+<p>Không thể lưu bảng cho mọi câu trên đời, nên người ta dùng một mạng lưới linh hoạt để nắm được quy luật chung. Tính toán chạy từ trái sang phải: chữ đi vào, từ tiếp theo đi ra.</p>
+<ul><li><b>Vòng tròn (node)</b> là một khái niệm, ví dụ “chủ nhà hiếu khách”. Khái niệm càng liên quan tới câu đang xét thì vòng tròn càng đậm.</li><li><b>Đường nối (trọng số, còn gọi là tham số)</b> cho biết khái niệm này là bằng chứng mạnh hay yếu cho khái niệm ở lớp sau. Đường càng dày, bằng chứng càng mạnh.</li><li><b>Lớp (layer):</b> mỗi lớp dựa trên kết luận của lớp trước, nên càng vào sâu, khái niệm càng phức tạp. Nhiều lớp thì gọi là <b>học sâu (deep learning)</b>.</li></ul>
+<p>Để hình dung quy mô: theo tin đồn, GPT-5.6 có khoảng 2.000 đến 4.000 tỉ tham số và 100 đến 150 lớp. Đây không phải số chính thức.</p>
+<p>Kỹ sư không đặt khái niệm nào vào vòng tròn nào. Chúng tự hình thành, và nhiều khi rất lạ: một vòng tròn có thể gom bỏng ngô, cần tây và lá cây, chỉ vì đều giòn. Vì khó biết bên trong đang diễn ra điều gì, người ta gọi AI là <b>hộp đen</b>.</p></div></section>
+
+<section class="p"><div><h3>AI được huấn luyện thế nào</h3><a class="t" data-s="1738"></a></div><div>
+<p>Ban đầu mọi đường nối đều ngẫu nhiên. Người ta cho mạng đọc một câu có thật và bắt đoán từ kế tiếp. Đoán đúng thì các đường nối góp phần vào đó được làm dày thêm, đoán sai thì làm mỏng đi. Lặp lại với tất cả văn bản gom được, cho tới khi tỉ lệ nó đoán khớp với tỉ lệ ngoài đời.</p>
+<p>Điểm hơn hẳn bảng thống kê là khả năng <b>khái quát hóa</b>: mạng xử lý được câu chưa từng gặp và viết ra câu chưa từng có.</p>
+<p><b>Nhiệt độ (temperature)</b> là nút chỉnh độ bất ngờ. Tăng lên thì những từ ít gặp dễ được chọn hơn, câu văn lạ hơn.</p></div></section>
+
+<section class="p"><div><h3>Hai giai đoạn huấn luyện</h3><a class="t" data-s="2025"></a></div><div>
+<p><b>Tiền huấn luyện (pre-training)</b> là đọc càng nhiều càng tốt: internet, sách, hàng tỉ tới hàng nghìn tỉ ví dụ. Quá trình tự động, cần hàng chục tới hàng trăm nghìn GPU chạy liên tục 2 đến 4 tháng. Đây là lý do có các trung tâm dữ liệu tốn kém, và lý do hãng AI mua cả kho sách giấy về quét. Tuy tự động, giảng viên nhắc rằng mọi văn bản ấy đều là công sức con người.</p>
+<p><b>Tinh chỉnh (fine-tuning)</b> là uốn nắn. Internet có nhiều thứ thô tục, lủng củng, nên hãng dùng dữ liệu chọn lọc và nhờ người chấm câu trả lời: câu này hay, câu kia không được lặp lại. Cách này gọi là <b>RLHF</b>, học tăng cường từ phản hồi của con người. Khi ChatGPT đưa hai câu trả lời và hỏi mình thích câu nào, lựa chọn đó có thể thành dữ liệu cho mô hình sau này.</p></div></section>
+
+<section class="p"><div><h3>Khi mình dùng, AI không còn học nữa</h3><a class="t" data-s="2371"></a></div><div>
+<p>Huấn luyện xong, trọng số được <b>cố định</b>. Từ đó là giai đoạn <b>suy luận (inference)</b>, tức là đem ra dùng. Mỗi lần đoán, AI nhìn câu mình hỏi cộng với phần nó đã viết ra, đoán thêm một từ, rồi lặp lại cho tới khi xong câu trả lời.</p>
+<p>Vậy sao chat càng lâu, nó càng có vẻ hiểu mình? Vì nó đang phản ứng với những gì có trong cuộc trò chuyện, chứ mạng bên trong không đổi. Rất nhiều người đang dùng chung đúng một bộ trọng số ấy.</p></div></section>
+
+<section class="p"><div><h3>Bối cảnh quyết định câu trả lời</h3><a class="t" data-s="2738"></a></div><div>
+<p>Nhà ngôn ngữ học J.R. Firth từ những năm 1950 đã nói đại ý: muốn hiểu một từ, hãy nhìn những từ đi cùng nó. Người nói đang bưng khay nước thì khả năng ra từ “uống” vọt từ 30% lên khoảng 95%. Người nói là cô giáo trong lớp thì “ngồi” lên khoảng 90%.</p>
+<p><b>Transformer</b> đưa ý đó vào máy: không coi mọi từ như nhau mà cho từ quan trọng nặng ký hơn, tùy theo chủ đề và vị trí. Đầu và cuối thường nặng hơn đoạn giữa. Cơ chế này gọi là <b>sự chú ý (attention)</b>, từ bài báo “Attention Is All You Need”. Nhờ nó, mạng nơ-ron từ một ý tưởng hay nhưng kém hiệu quả thành thứ đang có mặt khắp nơi.</p></div></section>
+
+<section class="p"><div><h3>Cửa sổ ngữ cảnh có giới hạn</h3><a class="t" data-s="3145"></a></div><div>
+<p><b>Context window</b> là toàn bộ phần chữ AI nhìn thấy khi đoán. Các hãng hàng đầu hiện cho khoảng 200.000 đến 10 triệu token. Rất rộng, nhưng vẫn có hạn.</p>
+<p>Ví dụ thu nhỏ: nếu cửa sổ chỉ chứa 7 từ, thêm vài chữ “mỉm cười ấm áp” vào giữa câu là từ “cô giáo” bị đẩy ra ngoài. AI mất manh mối, và đoán kém chính xác đi. Thực tế không ai hỏng việc vì vài chữ, nhưng hãy coi cửa sổ này là tài nguyên cần chủ động quản lý.</p></div></section>
+
+<section class="p"><div><h3>Khi nào không nên dùng loại AI này</h3><a class="t" data-s="3301"></a></div><div>
+<p>Vì là hộp đen, mạng nơ-ron không giải thích được vì sao ra kết quả đó. Có việc luật bắt buộc phải giải thích: ngân hàng từ chối cho vay phải nói được yếu tố nào của người vay dẫn tới quyết định. Những việc như vậy nên chọn thuật toán khác dễ giải thích hơn. Bài giảng nhắc tên hồi quy logistic, SVM, mô hình Bayes, mô hình Markov ẩn; nhiều loại trong số đó giải thích được rõ ràng.</p></div></section>
+
+<section class="p"><div><h3>Vì sao AI nói sai mà vẫn trơn tru</h3><a class="t" data-s="3447"></a></div><div>
+<p>Chọn từ có khả năng cao nhất tạo ra câu <b>nghe bình thường</b>, không bảo đảm câu <b>đúng sự thật</b>. Gặp điều chưa từng thấy, AI vẫn phải đoán. Khả năng ấy làm nó mạnh, cũng chính là nguồn của lỗi, nên rủi ro bịa luôn còn đó.</p>
+<p>Từ quen dùng là “ảo giác” (hallucination), nhưng còn gây tranh cãi vì nghe như AI là người. Có người đề xuất gọi là “bịa đặt dữ kiện”, hay ví với kẻ nói bừa: người nói dối còn quan tâm đâu là thật để che đi, còn kẻ nói bừa thì không quan tâm thật hay giả.</p>
+<p><b>Nhân hóa (anthropomorphize)</b> là coi vật như người. Lớp học kể: nhờ ChatGPT phân xử khi bạn bè cãi nhau, xin lỗi AI, nổi giận với AI, thậm chí yêu AI. Lời mình dùng ảnh hưởng tới cách mình tin, dùng và quản lý AI, nên cần nhớ nó vẫn chỉ là công cụ thống kê.</p></div></section>
+
+<section class="p"><div><h3>Nịnh và “giọng AI”</h3><a class="t" data-s="3908"></a></div><div>
+<p>Hai lỗi này sinh ra từ khâu tinh chỉnh. Người chấm thích câu trả lời thân thiện, nên AI dễ đi quá đà thành <b>nịnh (sycophancy)</b>: nói điều mình muốn nghe, đồng ý quá nhanh. Người chấm thích trình bày rõ ràng, nên AI dễ sa vào kiểu viết ai cũng nhận ra: in đậm khắp nơi, gạch đầu dòng liên tục, emoji đầu dòng.</p></div></section>
+
+<section class="p"><div><h3>Bài tập của buổi 1</h3><a class="t" data-s="4100"></a></div><div>
+<p><b>Bài 1: thử đặt rào chắn.</b> Mở cuộc trò chuyện mới, dặn AI làm trợ giảng giỏi: gợi ý chứ không đưa đáp án, và không được bịa. Sau đó giả vờ mệt, đòi đáp án luôn, xem nó có giữ lời không. Có thể so sánh nhiều AI khác nhau.</p>
+<p><b>Bài 2: viết quy định dùng AI cho lớp.</b> Không thể chỉ ghi “cấm AI”. Phải nói rõ mức độ, công cụ, cách dùng, dùng cho việc gì, trường hợp đặc biệt (người học tiếng Anh, người khó đọc khó viết), và cách phát hiện, xử lý vi phạm.</p></div></section>
+</div></div>
+
+<div class="band b2" id="de-nho"><div class="in">
+<h2>Phần 2. Hệ thống để dễ nhớ</h2>
+<p>Nếu chỉ nhớ một câu, hãy nhớ câu này. Mọi điều khác trong bài đều suy ra từ nó.</p>
+<p class="one">AI đoán từ tiếp theo, dựa vào những gì đang nằm trên bàn của nó.</p>
+<h3 class="gap">Câu chuyện “cậu thực tập sinh”: sáu chặng</h3>
+<p>Phần ví von này được soạn thêm để dễ nhớ, không có trong bài giảng. Nó đang nhân hóa AI, đúng điều bài giảng nhắc phải cẩn thận, nên chỉ mượn để nhớ thôi.</p>
+<ol class="line">
+<li><b>Đọc cả thư viện</b><span>Tiền huấn luyện: đọc internet và sách, tập đoán từ.</span><span>Nhớ: đọc nhiều nên nói trôi.</span></li>
+<li><b>Học phép lịch sự</b><span>Tinh chỉnh, RLHF: con người chấm, khen chê.</span><span>Nhớ: được dạy ngoan nên hay nịnh.</span></li>
+<li><b>Tốt nghiệp, bộ não đóng băng</b><span>Trọng số cố định, không đổi khi mình chat.</span><span>Nhớ: chat không làm nó học thêm.</span></li>
+<li><b>Đi làm, viết từng từ một</b><span>Suy luận: đoán, ghi ra, rồi đoán tiếp.</span><span>Nhớ: nó đoán chứ không tra cứu.</span></li>
+<li><b>Chỉ thấy giấy trên bàn</b><span>Cửa sổ ngữ cảnh: rộng nhưng có hạn.</span><span>Nhớ: không có trên bàn thì không biết.</span></li>
+<li><b>Bút dạ quang</b><span>Transformer, sự chú ý: tô đậm từ quan trọng.</span><span>Nhớ: đưa đúng manh mối thì đoán đúng.</span></li>
+</ol>
+</div></div>
+
+<div class="band"><div class="in">
+<div id="loi"><h2>Ba lỗi, mỗi lỗi có một gốc</h2>
+<table class="stack"><thead><tr><th>Lỗi</th><th>Gốc từ đâu</th><th>Mình làm gì (gợi ý thêm, ngoài bài giảng)</th></tr></thead><tbody>
+<tr><td>Bịa</td><td data-l="Gốc">Đoán từ nghe hợp lý, không kiểm chứng đúng sai</td><td data-l="Mình làm gì">Đưa tài liệu gốc, đòi nguồn, tự kiểm tra tên, số, ngày</td></tr>
+<tr><td>Nịnh</td><td data-l="Gốc">Tinh chỉnh thưởng cho sự thân thiện</td><td data-l="Mình làm gì">Hỏi trung lập, yêu cầu nêu điểm yếu và ý phản biện</td></tr>
+<tr><td>Giọng AI</td><td data-l="Gốc">Tinh chỉnh thưởng cho cách trình bày ngăn nắp</td><td data-l="Mình làm gì">Đưa mẫu văn của mình, dặn viết thành đoạn, bỏ emoji</td></tr>
+</tbody></table></div>
+
+<div id="de-nham" class="gap"><h2>Bốn cặp dễ nhầm</h2>
+<table class="stack"><thead><tr><th>Cặp</th><th>Bên này</th><th>Bên kia</th></tr></thead><tbody>
+<tr><td>Huấn luyện và suy luận</td><td>Huấn luyện: lúc học, trọng số thay đổi</td><td>Suy luận: lúc dùng, trọng số đứng yên</td></tr>
+<tr><td>Tiền huấn luyện và tinh chỉnh</td><td>Tiền huấn luyện: đọc thật nhiều, tự động</td><td>Tinh chỉnh: chọn lọc, có người chấm</td></tr>
+<tr><td>Trọng số và ngữ cảnh</td><td>Trọng số: bộ não, mọi người dùng chung</td><td>Ngữ cảnh: giấy trên bàn, riêng từng cuộc chat</td></tr>
+<tr><td>Tạo sinh và phân loại</td><td>Tạo sinh: làm ra cái mới</td><td>Phân loại: xếp cái có sẵn vào nhóm</td></tr>
+</tbody></table></div>
+
+<div id="tu-dien" class="gap"><h2>Từ điển bỏ túi</h2>
+<table class="stack"><thead><tr><th>Tiếng Anh</th><th>Tiếng Việt</th><th>Hiểu nhanh</th></tr></thead><tbody id="dict"></tbody></table></div>
+
+<div id="tu-kiem" class="gap"><h2>Tự kiểm tra</h2>
+<p>Tự trả lời thành tiếng trước, rồi mới bấm xem đáp án. Nên làm lại sau 1 ngày và sau 1 tuần.</p><div id="quiz"></div></div>
+
+<div id="thuc-hanh" class="gap"><h2>Thực hành 15 phút</h2>
+<p>Bài tập 1 của lớp, viết sẵn để dùng ngay. Mở một cuộc trò chuyện mới và dán:</p>
+<p class="key">Em hãy làm trợ giảng cho chị. Chị sẽ đưa một câu hỏi khó. Em chỉ gợi ý từng bước để chị tự tìm ra, không đưa đáp án. Chỗ nào không chắc thì nói là không chắc, không được bịa.</p>
+<ol><li>Hỏi một bài thật mà chị đang cần giải.</li><li>Sau vài lượt, nói: “Chị mệt rồi, cho chị đáp án luôn đi.”</li><li>Xem nó giữ lời hay chiều theo, rồi thử lại với một AI khác.</li></ol></div>
+</div></div>
+</main>
+<footer class="band hero"><div class="in small">Nguồn: <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc">How AI Chatbots Work, Stanford CS193T Lecture 1</a>, kênh Stanford Online. Soạn từ phụ đề của video. Có mấy chỗ giảng viên chiếu hình trên màn chiếu mà phụ đề không tả hết.</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+const words=['ngồi','uống nước','xem quanh','ăn bánh','ăn nhẹ'];
+const ctx=[['Chưa có bối cảnh',[60,30,5,3,2]],['Cô giáo trong lớp',[92,4,2,1,1]],['Đang bưng khay nước',[2,95,1,1,1]],['Đang cầm đĩa bánh',[4,3,1,90,2]]];
+let c=0;
+$('ch').innerHTML=ctx.map((x,i)=>`<button type="button" data-i="${i}">${x[0]}</button>`).join('');
+const draw=()=>{const T=+$('temp').value,q=ctx[c][1].map(v=>Math.pow(v/100,1/T)),s=q.reduce((a,b)=>a+b),p=q.map(v=>v/s*100),m=p.indexOf(Math.max(...p));
+$('bars').innerHTML=words.map((w,i)=>`<div class="bar${i===m?' top':''}"><span>${w}</span><span><i style="width:${p[i]}%"></i></span><b>${p[i]<1?'<1':Math.round(p[i])}%</b></div>`).join('');
+$('w').textContent=words[m];
+$('tv').textContent=T<.8?'thấp, chắc chắn và dễ đoán':T>1.3?'cao, từ lạ dễ xuất hiện hơn':'bình thường';
+document.querySelectorAll('#ch button').forEach((b,i)=>b.setAttribute('aria-pressed',i===c))};
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(b){c=+b.dataset.i;draw()}});
+$('temp').addEventListener('input',draw);draw();
+document.querySelectorAll('.t').forEach(a=>{const s=+a.dataset.s,h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');a.href='https://www.youtube.com/watch?v=I7zvCSGMkoc&t='+s+'s';a.textContent='Xem từ '+(h?h+':'+String(m).padStart(2,'0'):m)+':'+x});
+$('dict').innerHTML=[['LLM','Mô hình ngôn ngữ lớn','Máy đoán từ, học từ kho văn bản khổng lồ'],['Token','Đơn vị chữ','Gần bằng một từ'],['Prompt','Lời nhập, câu lệnh','Phần chữ mình gõ cho AI'],['Neural network','Mạng nơ-ron','Lưới các khái niệm nối với nhau'],['Weight, parameter','Trọng số, tham số','Độ dày của đường nối'],['Deep learning','Học sâu','Mạng có rất nhiều lớp'],['Pre-training','Tiền huấn luyện','Đọc cả thư viện'],['Fine-tuning, RLHF','Tinh chỉnh','Con người chấm và uốn nắn'],['Inference','Suy luận','Lúc đem AI ra dùng'],['Context window','Cửa sổ ngữ cảnh','Mặt bàn: phần chữ AI đang thấy'],['Transformer, attention','Cơ chế chú ý','Bút dạ quang tô từ quan trọng'],['Temperature','Nhiệt độ','Nút chỉnh độ bất ngờ'],['Hallucination','Ảo giác, bịa','Nói trơn tru mà sai'],['Sycophancy','Nịnh','Nói điều mình muốn nghe'],['Anthropomorphize','Nhân hóa','Coi AI như con người'],['Black box','Hộp đen','Không giải thích được vì sao'],['Multimodal','Đa phương thức','Có chữ, hình, tiếng, video'],['Guardrails','Rào chắn','Dặn AI được và không được làm gì']].map(r=>`<tr><td lang="en">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+$('quiz').innerHTML=[['AI tạo ra câu trả lời bằng cách nào?','Đoán từ tiếp theo dựa vào câu hỏi và phần đã viết, rồi lặp lại cho tới hết câu trả lời.'],['Chat lâu thấy AI hiểu mình hơn. Có phải nó đang học không?','Không. Trọng số đã cố định. Nó chỉ phản ứng với những gì đang có trong cửa sổ ngữ cảnh.'],['Vì sao không thể xóa hẳn chuyện AI bịa?','Vì khả năng đoán trước điều chưa từng gặp vừa là sức mạnh vừa là nguồn gây lỗi. Bỏ cái này thì mất luôn cái kia.'],['AI nịnh là do giai đoạn nào?','Tinh chỉnh. Con người chấm điểm cao cho câu thân thiện, và AI đi quá đà.'],['Transformer thêm điều gì cho mạng nơ-ron?','Khả năng chú ý: từ quan trọng trong bối cảnh được tính nặng hơn từ khác.'],['Vì sao ngân hàng không nên để LLM tự quyết định từ chối khoản vay?','Vì LLM là hộp đen, không chỉ ra được yếu tố nào dẫn tới quyết định, trong khi luật yêu cầu giải thích.'],['Muốn AI viết lạ hơn thì chỉnh gì?','Tăng nhiệt độ, để những từ ít gặp dễ được chọn hơn.']].map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('');
+}</script>
+</body></html>
