@@ -1,9 +1,13 @@
-# Học AI cùng Stanford CS193T (tiếng Việt)
+# Stanford CS193T study notes
 
-Ghi chú tự học khóa "Thinking with AI" (Stanford CS193T, thu 2026), kể lại bằng tiếng Việt và hệ thống hóa cho dễ nhớ.
+Personal study notes for "Thinking with AI" (Stanford CS193T, autumn 2026).
 
-| Buổi | Chủ đề | File | Video gốc |
+Read online: https://jade1083.github.io/hoc-ai-cs193t/
+
+| Lesson | Topic | Notes | Source video |
 |---|---|---|---|
-| 1 | Chatbot AI hoạt động thế nào | [bai-1/index.html](bai-1/index.html) | [YouTube](https://www.youtube.com/watch?v=I7zvCSGMkoc) |
+| 1 | How AI chatbots work | [English](https://jade1083.github.io/hoc-ai-cs193t/lesson-1-en/) | [YouTube](https://www.youtube.com/watch?v=I7zvCSGMkoc) |
 
-Đọc trực tiếp trên web: https://jade1083.github.io/hoc-ai-cs193t/
+Part A of each page restates only the lecture and its slides. Uncertain names and numbers are marked (?). Part B is added study help, not the lecturer's words.
+
+An earlier Vietnamese draft is in `bai-1`. It mixes added comments with the lecture and is no longer updated.

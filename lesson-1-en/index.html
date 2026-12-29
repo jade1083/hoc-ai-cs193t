@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS193T lesson 1 notes</title>
+<meta name="claude:search" content="English study notes for lecture 1 of Stanford CS193T, Thinking with AI, on how AI chatbots work. Part A restates only the lecture and its slides, marks uncertain names and numbers with a question mark, and lists checked terms. Part B holds added explanations, lessons, the GUESS memory key and flashcards. Blue, white and yellow page.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.7em 0;max-width:68ch}a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}.hero a{color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.flow>div{border:3px solid #fff;border-radius:8px;padding:18px}
+.flow h3{margin-bottom:12px}.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{background:#fff;color:#111318;border-radius:5px;padding:10px 14px;line-height:1.4;margin:0}
+.flow li b{display:block}.flow .hot{background:var(--yel)}
+.loop{font-weight:600;margin:12px 0 0}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:22px;padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 0;font-weight:600;font-size:15px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+.p p:first-child{margin-top:0}.t{font-size:14px}
+.plain{background:var(--soft);padding:12px 16px;border-radius:4px}
+.b2{background:var(--soft)}
+.guess{list-style:none;padding:0;margin:28px 0 0;max-width:none}
+.guess li{display:grid;grid-template-columns:1.3em minmax(0,1fr);gap:0 18px;align-items:start;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.guess>li>b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}
+.guess strong{font-size:20px}
+li{margin:.4em 0}ol,ul{padding-left:1.3em;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+@media(max-width:760px){.flow,.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}td:first-child{font-size:18px}}
+.u{background:var(--yel);color:#111318;border-radius:3px;padding:0 4px;white-space:nowrap}.tag{display:inline-block;background:var(--slab);color:#fff;font-weight:600;padding:6px 14px;border-radius:4px;margin:0 0 26px}.sp{margin-top:32px}.p ul{margin:0}.p li:first-child{margin-top:0}td .t{font-weight:400;white-space:nowrap}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>How AI chatbots work: lecture 1 notes</h1>
+<p>Stanford CS193T, “Thinking with AI” (autumn 2026), taught by Cynthia Bailey. The page has two separate halves, so you always know whose words you are reading.</p>
+<div class="flow"><div><h3>Part A: the lecturer</h3><ol><li><b>Only what she said or showed</b>Restated from the captions and the slides visible in the video. No added examples.</li><li class="hot"><b>(?) means not certain</b>A name, term or number that no slide seen confirms, or where speech and slide differ.</li></ol></div>
+<div><h3>Part B: study help by Claude</h3><ol><li><b>Not from the lecture</b>Plain explanations, comparisons, advice, the memory key and the review plan. Do not quote these as the lecturer’s words.</li></ol></div></div>
+</div></header>
+<nav aria-label="Contents"><div><a href="#summary">A1. Summary</a><a href="#parts-a">A2. Part by part</a><a href="#lessons-a">A3. Her advice</a><a href="#check">A4. Names and terms</a><a href="#explain">B1. Explanation</a><a href="#lessons-b">B2. Lessons</a><a href="#remember">B3. Memory key</a><a href="#cards">B4. Flashcards</a></div></nav>
+<main>
+<div class="band"><div class="in">
+<p class="tag">Part A. From the lecture</p>
+<div id="summary"><h2>A1. Summary</h2>
+<p>The term “AI” is ill-defined. In practice it has often meant a computer doing something that amazes us. In this class it means large language models (LLMs) and multimodal generative AI.</p>
+<p>An LLM is a statistical fingerprint of how words relate to each other. It generates a reply by repeatedly predicting the next token. A neural network makes the prediction, using layers of nodes (concepts) joined by weights.</p>
+<p>Training has two phases. Pre-training takes in immense amounts of text and is fully automated. Fine-tuning uses curated data and human ratings. When training is done, the weights in the commercial models people use generally do not change. The model may seem to adapt during a chat, but it is responding to its input.</p>
+<p>Context changes the prediction. The transformer gives some parts of the context more weight than others. The context window is a finite resource to manage.</p>
+<p>The way the models work also explains three failures: hallucination, sycophancy and an obvious AI writing style. Neural networks are also black boxes with limited explainability, so another type of model may be better for some uses.</p></div>
+<div id="parts-a" class="gap"><h2>A2. The lecture, part by part</h2><div id="pa"></div></div>
+<div id="lessons-a" class="gap"><h2>A3. Advice the lecturer gives</h2><ul>
+<li>Treat the context window as a finite resource, and manage it actively. <span id="l1"></span></li>
+<li>Start fresh chats more often than you probably do now. She says the reason comes next week. <span id="l2"></span></li>
+<li>Expect hallucination to remain a risk, because it is built into how LLMs work. <span id="l3"></span></li>
+<li>Where decisions must be explained, a different type of algorithm is probably better. <span id="l4"></span></li>
+<li>Notice the words you use about AI, because they influence how we think about it, use it and regulate it. <span id="l5"></span></li>
+<li>Tell the AI what to do and what not to do, then stress-test it. <span id="l6"></span></li></ul></div>
+<div id="check" class="gap"><h2>A4. Names, terms and numbers checked</h2>
+<p>The video page has no slide file attached. These were checked against slides that appear in the video, by pausing it at many points. The audio itself was not listened to.</p>
+<h3 class="sp">Not certain (?)</h3><table><thead><tr><th>Item</th><th>What the source shows</th><th>What it probably means</th></tr></thead><tbody id="un"></tbody></table>
+<h3 class="sp">Confirmed on a slide</h3><table><thead><tr><th>Item</th><th>Where</th><th>Meaning (Claude’s explanation)</th></tr></thead><tbody id="ok"></tbody></table></div>
+</div></div>
+
+<div class="band b2"><div class="in"><p class="tag">Part B. Added by Claude, not from the lecture</p>
+<div id="explain"><h2>B1. Explanation in plain words</h2><p>These comparisons are Claude’s own. The lecturer did not use them.</p>
+<table><thead><tr><th>Idea</th><th>Think of it like this</th></tr></thead><tbody id="ex"></tbody></table></div>
+<div id="lessons-b" class="gap"><h2>B2. Lessons for daily work</h2><p>The advice here is Claude’s, based on the ideas in Part A.</p>
+<table><thead><tr><th>Lesson</th><th>What to do</th></tr></thead><tbody id="les"></tbody></table></div>
+<div id="remember" class="gap"><h2>B3. Remember it with one word: GUESS</h2>
+<ol class="guess">
+<li><b>G</b><span><strong>Guesses the next token.</strong><br>It predicts, again and again.</span></li>
+<li><b>U</b><span><strong>Uses what is in the window.</strong><br>The context changes the answer.</span></li>
+<li><b>E</b><span><strong>Ends learning after training.</strong><br>An ordinary chat does not change the weights.</span></li>
+<li><b>S</b><span><strong>Sounds right, may be wrong.</strong><br>Normal-sounding text is not always true.</span></li>
+<li><b>S</b><span><strong>Seeks approval.</strong><br>Fine-tuning for friendliness can go too far.</span></li></ol></div>
+<div id="cards" class="gap"><h2>B4. Flashcards and review plan</h2><p>Say the answer aloud, then open the card. Review today, tomorrow, on day 3 and on day 7, about 10 minutes each time.</p><div id="fc"></div></div>
+</div></div></main>
+<footer class="band hero"><div class="in" style="font-size:14px">Source for Part A: <a href="https://www.youtube.com/watch?v=I7zvCSGMkoc">How AI Chatbots Work, Stanford CS193T Lecture 1</a>, Stanford Online. Restated, not a word-for-word transcript.</div></footer>
+<script>{
+const $=i=>document.getElementById(i),U='<b class="u">(?)</b>';
+const tm=x=>x.split(':').reduce((s,n)=>s*60+ +n,0),link=(x,p='')=>`<a class="t" href="https://www.youtube.com/watch?v=I7zvCSGMkoc&t=${tm(x)}s">${p}${x}</a>`;
+const rows=(i,a)=>$(i).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${c.replaceAll('(?)',U)}</td>`).join('')}</tr>`).join('');
+[['l1','53:02'],['l2','1:09:06'],['l3','58:42'],['l4','56:50'],['l5','59:31'],['l6','1:08:37']].forEach(([i,t])=>$(i).innerHTML=link(t));
+$('pa').innerHTML=[
+['Who the course is for','0:00',['The course is for everyone, and no AI experience or technical knowledge is required.','She names new students, students looking for jobs, researchers, STEM and humanities majors, and faculty, staff and working professionals.','Many classes in her department teach how to make AI. This one teaches practical, day-to-day use.','Fans and critics of AI are both welcome.','A theme for the whole term is context engineering: managing the context of the AI.']],
+['What is AI?','5:56',['It is the broad science of making machines smart, but the meaning has been a moving target.','1950s–60s: arithmetic and basic algebra. The slide also lists rule-based chat.','1970s–80s: opponent in simple games like Connect Four.','1990s–2010s: information lookup, document classification, and opponent in complex games like chess or Go.','2020s: conversational chat, and generating realistic text and video.']],
+['LLM, multimodal, generative, classifier','8:59',['An LLM is a statistical fingerprint of the relationships between words.','Early ChatGPT was backed by LLMs like GPT-3.5. She says before May 2024, while the slide says before 2024 (?).','Multimodal models do the same for other modes, such as images or sounds.','Generative AI generates something new. A classifier sorts existing things into categories.','Her classifier examples are sorting text into “hate speech” or “not hate speech”, and sorting plant images by species.']],
+['Predicting the next token','12:54',['The class completes “Welcome, please have a…”. The example table shows seat 60%, drink 30%, look around 5%, cookie 3% and snack 2%.','Token usually just means a word. It can also be part of a word, or a pair of words called a bigram.','Removing words and asking again gives more tables. These also capture some English grammar.','The table is not an LLM, but it starts to show the idea of a statistical fingerprint.']],
+['Inside the network: nodes, weights, layers','18:16',['Storing a table for every possible sentence is impossible, so a more flexible network is used.','Each node represents a concept. It gets a rating for how much it relates to the input. Her examples are generosity and sharing (strong), music and entertainment (low), and automotive repair and heavy machinery (very low).','Weights, also called parameters, say how strongly one node counts as evidence for the next.','As a loose trend, concepts become more sophisticated in deeper layers. Deep learning refers to networks with many layers.','Engineers do not assign the concepts. One node might group popcorn, celery and leaves because they are crunchy. This is why the network is called a black box.','GPT-5.6 is rumoured to have 2 to 4 trillion parameters and 100 to 150 layers (?).']],
+['How the network is trained','28:58',['Weights start random, and no node stands for anything yet.','The network is given real text. When the output matches the real next word, the connections that led there get thicker. When it does not match, they get thinner.','The goal is for its probabilities to match the tables. Unlike a table, it generalises to input and output never seen before.','Raising the temperature makes less likely words a little more likely.']],
+['Pre-training and fine-tuning','33:45',['Pre-training uses all the text companies can get, including the internet and books. It is fully automated, but she points out that people wrote that text.','It needs tens to hundreds of thousands of GPUs, running 24/7 for 2 to 4 months.','She compares book scanning to a scene in the 1986 film Short Circuit.','Fine-tuning reduces undesirable patterns, such as poor grammar, rambling and offensive material. It uses highly curated data and human ratings.','She says this phase is sometimes called RLHF (?).']],
+['Inference','39:31',['After training, the weights in commercial models mostly never change again.','Inference is using the model. It repeats next-token prediction on your prompt plus the response so far, until the response is complete.','A student asks why a long chat seems to keep learning. She answers that it is responding to the context window, not changing its weights.','Ongoing fine-tuning is possible, but it is not generally what is happening.']],
+['Context and the transformer','45:38',['She quotes the linguist J.R. Firth (1957 on the slide) on knowing a word by the words around it.','Who is speaking changes the odds. With a tray of drinks, “drink” goes from 30% to about 95%. For the Oracle in The Matrix, who holds cookies, “cookie” goes from about 2% to 90% (?). For a teacher, “seat” goes up to around 90%.','A transformer does not treat all words in the context equally. It pays more attention to some of them.','The paper is called “Attention Is All You Need”.']],
+['The context window','52:25',['It is the past tokens that an LLM can consider, and it has a maximum size.','In her 7-token example, adding “smiling warmly” pushes “teacher” out of the window. “Seat” would then likely fall back towards 60%.','Top-tier companies offer 200,000 to 10 million tokens. She compares this to roughly a dozen novels (?).','One reworded sentence is not a real problem at that size.']],
+['Other model types and explainability','55:01',['Other types include logistic regression, support vector machines, Bayesian models and hidden Markov models.','With an LLM, we do not know which data or which part of the input led to an output.','Her example is a bank that denies a loan and must be able to explain what influenced the decision.']],
+['Hallucinations and human words','57:27',['Choosing likely words makes text that sounds normal, but not necessarily true text.','The ability to handle new input is what makes LLMs powerful. It is also the cause of hallucination.','The word is controversial because it anthropomorphises AI, meaning it makes AI seem human.','Alternatives on the slide are confabulation, fact fabrication, bull****ing (indifference to truth), mirage and prediction error.','Students’ examples include asking chat to settle an argument, feeling bad for the AI, and relationships with AI girlfriends.']],
+['Sycophancy and AI style','1:05:08',['Fine-tuning favours friendly, helpful and clearly organised answers, and this can go too far.','Friendly and helpful can become sycophancy: telling you what you want to hear instead of the truth.','Clear organisation can become an obvious AI style, with many bold words, bullet lists and emoji.']],
+['The assignments','1:08:20',['Tell a chatbot to help with homework, but not too much, and never to hallucinate. Then push it and see if it gives in.','A stretch task is to compare vendors’ models, or stronger and weaker models from one vendor.','Write the AI part of the course’s honor code. Consider the level of use, special cases, detection and enforcement.']]
+].map(r=>`<section class="p"><div><h3>${r[0]}</h3>${link(r[1],'Watch from ')}</div><ul>${r[2].map(x=>`<li>${x.replaceAll('(?)',U)}</li>`).join('')}</ul></section>`).join('');
+rows('un',[
+['GPT-4.0 (?) '+link('11:14'),'In the captions only. The slide names GPT-5.6 instead.','Probably GPT-4o, with the letter o. OpenAI released it in May 2024 as a model for text, images and sound.'],
+['GPT “5.6 or 6.0” (?) '+link('11:22'),'The slide shows only GPT-5.6.','A newer OpenAI model. “6.0” cannot be confirmed here.'],
+['Before May 2024, or before 2024 (?) '+link('10:29'),'Speech and slide differ.','The period when ChatGPT mainly used text-only models.'],
+['2 to 4 trillion parameters, 100 to 150 layers (?) '+link('24:56'),'Speech and slide agree, but both say “rumored”.','The size of GPT-5.6. This is not an official figure.'],
+['The seat table (?) '+link('17:50'),'The first slide shows 60, 30, 5, 3, 2. A later slide shows 70, 20, 10, 3, 2, which adds up to 105%.','Probably a slip on the later slide. The notes use the first table.'],
+['“Much more wider” (?) '+link('28:40'),'In the captions only.','She probably means the network is much deeper, with many more layers.'],
+['RLHF (?) '+link('38:35'),'The captions say “with human feedback”. It was not on the slides checked.','Reinforcement learning from human feedback. “From” is the usual form. Vietnamese: học tăng cường từ phản hồi của con người.'],
+['Billions of people using GPT-5.6 (?) '+link('43:04'),'Spoken only.','Her point is that everyone shares the same weights. The number is not confirmed.'],
+['Cookie 2% (?) '+link('49:07'),'She says about 2%, but her table shows cookie 3% and snack 2%.','A small slip in speech.'],
+['A dozen novels (?) '+link('54:39'),'Spoken only. The slide gives just 200K–10M tokens.','A loose comparison. By a common estimate, 200,000 tokens is one or two novels, and 10 million is far more than a dozen.'],
+['“Replica” (?) '+link('1:04:45'),'Captions only. She says “I think”.','Probably Replika, an AI companion app.'],
+['Haiku, Sonnet, Opus, Gemini, Grok (?) '+link('1:10:26'),'Captions only. The slide does not name them.','Haiku, Sonnet and Opus are Claude models from Anthropic. Gemini is from Google and Grok is from xAI.'],
+['“One of the chats” (?) '+link('1:10:33'),'Captions only.','Probably one of the ChatGPT models.']]);
+rows('ok',[
+['Resident Fellow (RF)',link('1:09'),'A staff member who lives in a student residence. Hers is Junipero, in Wilbur.'],
+['UC San Diego',link('1:09'),'The university where she did her PhD research.'],
+['Token',link('15:11'),'Đơn vị chữ. The unit the model predicts.'],
+['Weight, parameter',link('24:56'),'Trọng số, tham số. The strength of a connection. The slide treats them as synonyms.'],
+['Temperature',link('33:20'),'Nhiệt độ. A setting for how varied the output is.'],
+['Pre-training',link('34:10'),'Tiền huấn luyện. The first, automated phase of training.'],
+['Fine-tuning',link('38:15'),'Tinh chỉnh. The second phase, with curated data and human ratings.'],
+['Inference',link('39:50'),'Suy luận. Using the finished model.'],
+['GPU',link('34:10'),'Chip đồ họa. A chip that is fast at the calculations used in training.'],
+['Short Circuit (1986)',link('36:10'),'A science fiction comedy, with Ally Sheedy.'],
+['J.R. Firth (1957)',link('45:52'),'A British linguist.'],
+['Martinelli’s',link('47:20'),'A brand of apple juice. She uses it as a joke for students too young to drink.'],
+['The Matrix (1999), Keanu Reeves',link('47:42'),'A film. The Oracle is a character who predicts the future.'],
+['Transformer, attention',link('49:55'),'Cơ chế chú ý. A network design that weighs the important context more heavily.'],
+['Context window',link('54:30'),'Cửa sổ ngữ cảnh. The text a model can take into account.'],
+['Logistic regression, SVM, Bayesian, HMM',link('56:40'),'Older statistical methods. Several can be explained more easily.'],
+['Black box, explainability',link('56:40'),'Hộp đen, khả năng giải thích. Whether we can see why a result came out.'],
+['Confabulation',link('1:01:20'),'Bịa mà không cố ý. In people, false memories told without meaning to lie.'],
+['Bull****ing',link('1:01:20'),'Nói bừa. Talking without caring what is true. The captions leave the word out.'],
+['Anthropomorphize',link('1:01:20'),'Nhân hóa. To treat something as human.'],
+['Sycophancy',link('1:07:30'),'Nịnh. Telling people what they want to hear.'],
+['Stretch task',link('1:10:25'),'An optional, harder task. The captions wrongly say “stress task”.']]);
+rows('ex',[['Next-token prediction','The word suggestions on a phone keyboard, but far more powerful.'],['Layers','A meeting in rounds, where each round uses the conclusions of the one before.'],['Pre-training and fine-tuning','First reading a whole library, then learning good manners.'],['Fixed weights','A printed book. Your notes beside it change, but the book does not.'],['Context window','A desk. It can be large, but papers that fall off are no longer seen.'],['Hallucination','A fluent speaker who answers even when unsure.']]);
+rows('les',[['Check the facts yourself','Verify names, numbers and dates at the source.'],['Give the context','State the goal, the audience and the background.'],['Bring your instructions with you','Save them, and provide them again in a new chat.'],['Do not trust easy agreement','Ask for weaknesses and the opposite view.'],['Keep a person responsible','Do not let a chatbot decide things that must be explained.'],['Test your rules','After setting a limit, push against it once to see if it holds.']]);
+$('fc').innerHTML=[['How does an LLM write an answer?','It predicts the next token, adds it, and repeats.'],['Does a chat change the weights?','Generally not. The model is responding to its context window.'],['How do pre-training and fine-tuning differ?','The first takes in huge amounts of text automatically. The second uses curated data and human ratings.'],['What does a transformer add?','More attention to some parts of the context than others.'],['Why will hallucination always be a risk?','The ability to handle new input is also what causes it.'],['Where does sycophancy come from?','Fine-tuning for friendly, helpful answers that goes too far.'],['Why might a bank avoid an LLM for loan decisions?','It must explain the decision, and an LLM is a black box.']].map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('');
+}</script></body></html>
