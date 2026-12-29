@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS193T lesson 2 notes</title>
+<meta name="claude:search" content="English study notes for lecture 2 of Stanford CS193T, Thinking with AI, on prompting AI well: scope of work, interview me, evidence, context rot, resources and independent voice. Part A restates only the lecture and slides and marks uncertain items with a question mark. Part B holds added explanations, prompts, the PROMPT memory key and flashcards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.7em 0;max-width:68ch}a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}.hero a{color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.flow>div{border:3px solid #fff;border-radius:8px;padding:18px}
+.flow h3{margin-bottom:12px}.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{background:#fff;color:#111318;border-radius:5px;padding:10px 14px;line-height:1.4;margin:0}
+.flow li b{display:block}.flow .hot{background:var(--yel)}
+.loop{font-weight:600;margin:12px 0 0}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 0;font-weight:600;font-size:14px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+.p p:first-child{margin-top:0}.t{font-size:14px}
+.plain{background:var(--soft);padding:12px 16px;border-radius:4px}
+.b2{background:var(--soft)}
+.guess{list-style:none;padding:0;margin:28px 0 0;max-width:none}
+.guess li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.guess>li>b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}
+.guess strong{font-size:20px}
+li{margin:.4em 0}ol,ul{padding-left:1.3em;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+@media(max-width:760px){.flow,.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}td:first-child{font-size:18px}}
+.u{background:var(--yel);color:#111318;border-radius:3px;padding:0 4px;white-space:nowrap}.tag{display:inline-block;background:var(--slab);color:#fff;font-weight:600;padding:6px 14px;border-radius:4px;margin:0 0 26px}.sp{margin-top:32px}.p ul{margin:0}.p li:first-child{margin-top:0}td .t{font-weight:400;white-space:nowrap}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>How to prompt AI well: lecture 2 notes</h1>
+<p>Stanford CS193T, “Thinking with AI” (autumn 2026), taught by Cynthia Bailey. The page has two separate halves, so you always know whose words you are reading.</p>
+<div class="flow"><div><h3>Part A: the lecturer</h3><ol><li><b>Only what she said or showed</b>Restated from the captions and the slides visible in the video. No added examples.</li><li class="hot"><b>(?) means not certain</b>A name, term or number that no slide seen confirms, or where the captions look wrong.</li></ol></div>
+<div><h3>Part B: study help by Claude</h3><ol><li><b>Not from the lecture</b>Plain explanations, comparisons, ready-to-use prompts, the memory key and the review plan. Do not quote these as the lecturer’s words.</li></ol></div></div>
+</div></header>
+<nav aria-label="Contents"><div><a href="../">All lessons</a><a href="#summary">A1. Summary</a><a href="#parts-a">A2. Part by part</a><a href="#lessons-a">A3. Her advice</a><a href="#check">A4. Names and terms</a><a href="#explain">B1. Explanation</a><a href="#lessons-b">B2. Lessons</a><a href="#remember">B3. Memory key</a><a href="#cards">B4. Flashcards</a></div></nav>
+<main>
+<div class="band"><div class="in">
+<p class="tag">Part A. From the lecture</p>
+<div id="summary"><h2>A1. Summary</h2>
+<p>Good prompting starts before you type: know what you want. That gives better results, and it protects your own voice and critical thinking. No special writing style is needed. Simple, direct and precise works.</p>
+<p>Prompting is like delegating to a smart, eager, new intern. Spell out the goal, the audience, the reason, the constraints and what a good result looks like. If that is too much to write, ask the AI to interview you first.</p>
+<p>Do not ask a model how sure it is. It cannot look back at its own process. Ask for evidence, check each source, and make more of the work visible in the chat.</p>
+<p>Manage the context window: new topic, new chat. Even on one topic, a chat that grows too long can suffer from context rot. In a long prompt, put the most important information at the beginning or the end.</p>
+<p>The most effective way to use AI is often also the cheapest and the kindest to the environment. Finally, never hand over knowing your own mind, and set up an early warning for skills you may be losing.</p></div>
+<div id="parts-a" class="gap"><h2>A2. The lecture, part by part</h2><div id="pa"></div></div>
+<div id="lessons-a" class="gap"><h2>A3. Advice the lecturer gives</h2><ul id="adv"></ul></div>
+<div id="check" class="gap"><h2>A4. Names, terms and numbers checked</h2>
+<p>These were checked against slides that appear in the video, by pausing it at about 40 points. When the camera shows the lecturer, the slide cannot be seen. The audio itself was not listened to.</p>
+<h3 class="sp">Not certain (?)</h3><table><thead><tr><th>Item</th><th>What the source shows</th><th>What it probably means</th></tr></thead><tbody id="un"></tbody></table>
+<h3 class="sp">Confirmed on a slide</h3><table><thead><tr><th>Item</th><th>Where</th><th>Meaning (Claude’s explanation)</th></tr></thead><tbody id="ok"></tbody></table></div>
+</div></div>
+
+<div class="band b2"><div class="in"><p class="tag">Part B. Added by Claude, not from the lecture</p>
+<div id="explain"><h2>B1. Explanation in plain words</h2><p>These comparisons are Claude’s own. The lecturer did not use them.</p>
+<table><thead><tr><th>Idea</th><th>Think of it like this</th></tr></thead><tbody id="ex"></tbody></table></div>
+<div id="lessons-b" class="gap"><h2>B2. Lessons for daily work</h2><p>Claude wrote these prompts, based on the ideas in Part A. Replace the words in [brackets].</p>
+<table><thead><tr><th>When</th><th>Try this</th></tr></thead><tbody id="les"></tbody></table></div>
+<div id="remember" class="gap"><h2>B3. Remember it with one word: PROMPT</h2>
+<ol class="guess">
+<li><b>P</b><span><strong>Purpose first.</strong><br>Know what you want before you type.</span></li>
+<li><b>R</b><span><strong>Role and real samples.</strong><br>Name a role, or give your own writing and documents.</span></li>
+<li><b>O</b><span><strong>One topic, one chat.</strong><br>A new topic gets a new chat.</span></li>
+<li><b>M</b><span><strong>Make it interview you.</strong><br>Let it ask questions before it starts.</span></li>
+<li><b>P</b><span><strong>Proof, not promises.</strong><br>Ask for evidence and open the sources.</span></li>
+<li><b>T</b><span><strong>Take the skill home.</strong><br>Save the prompt, and learn how to do the task yourself.</span></li></ol></div>
+<div id="cards" class="gap"><h2>B4. Flashcards and review plan</h2><p>Say the answer aloud, then open the card. Review today, tomorrow, on day 3 and on day 7, about 10 minutes each time.</p><div id="fc"></div></div>
+</div></div></main>
+<footer class="band hero"><div class="in" style="font-size:14px">Source for Part A: <a href="https://www.youtube.com/watch?v=Qhf1mp74tbk">How to Prompt AI Well, Stanford CS193T Lecture 2</a>, Stanford Online. Restated, not a word-for-word transcript. <a href="../lesson-1-en/">Lesson 1 notes</a></div></footer>
+<script>{
+const $=i=>document.getElementById(i),U='<b class="u">(?)</b>';
+const tm=x=>x.split(':').reduce((s,n)=>s*60+ +n,0),link=(x,p='')=>`<a class="t" href="https://www.youtube.com/watch?v=Qhf1mp74tbk&t=${tm(x)}s">${p}${x}</a>`;
+const rows=(i,a)=>$(i).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${c.replaceAll('(?)',U)}</td>`).join('')}</tr>`).join('');
+$('pa').innerHTML=[
+['Start with what you want','0:00',['The topics are good prompting, trust, context, resources and keeping an independent voice. The focus is interactive chat. Work with agents comes later.','She reads the talk between Alice and the Cheshire Cat. If you do not care where you end up, it does not matter which way you go.','Begin with a clear sense of what you want from the AI.','The second theme is shortening the walk. Her example is a dorm T-shirt design that takes 30 image generations to get right.']],
+['Prompt writing style','4:49',['Simple, direct and precise can help you get what you want.','You do not need to sound formal, computer-like or legalistic. You are the human, and the tool should adapt to you.','Her case study is the system prompt: instructions the company adds, unseen, at the start of every conversation.','Two parts of Claude’s system prompt are shown. One lets it explain with examples, thought experiments or metaphors. The other limits when it may curse.','Anthropic publishes these prompts. She calls that a good example of transparency.']],
+['Give it a role','11:20',['Naming a role usually works better than describing a style in words.','Her examples are a seasoned real estate agent advising a new one, and a software project manager with very high standards who is supportive and caring.','A role puts the spotlight on expertise already in the model. It cannot add knowledge that was not trained in.']],
+['Grounding: give it your own material','13:20',['To get your own style, provide writing samples instead of describing yourself.','Grounding means giving your work, your data or your company’s policies, rather than relying mainly on generic training data.','It helps keep your voice, and the AI can find patterns you would not think to describe.','It reduces the risk of hallucination but does not eliminate it.','In her example, the AI gets five old property descriptions and a fact sheet. It may add colour, but concrete facts must come only from the sheet.']],
+['Prompting as delegation','16:59',['She interviewed AI super-users in industry. They saw a big overlap between delegating to people and delegating to AI.','A good manager sets clear expectations, divides tasks cleanly, knows what others can do alone, and defines what an acceptable result is.','Imagine the AI as a smart, eager but new intern. Without clear goals and norms, it may do the task incorrectly.','She points out that this comparison anthropomorphizes AI again.']],
+['A detailed scope of work','19:47',['<b>What:</b> the goal or task.','<b>Who:</b> your role, and the intended audience.','<b>Why:</b> the occasion, and what you hope the result will achieve.','<b>How:</b> constraints, sources and output format.','<b>Rubric:</b> how you define excellent work, like acceptance criteria in a large purchase.','With this much detail at the start, you can often get what you want on the first try.']],
+['The “interview me” pattern','22:39',['If the full template is too much, ask the AI to interview you before it begins. Her example is planning an event, with at least 10 questions.','A variation is to write what you can, then ask for at least 3 clarifying questions and an updated scope of work.']],
+['Prompt postmortem','25:09',['When you finally get what you wanted, ask the AI for a detailed standalone prompt that would produce it on the first try.','Save that prompt. It is more convenient and saves time.','Fewer attempts mean fewer tokens and less energy.']],
+['A question about the environment','27:54',['Part of the question is inaudible, so she restates it: do these token-saving tricks have a real impact, and is consumer use or big corporations the main driver?','She calls the answer complicated. Large corporations are also many individual employees, each deciding how to use AI.','She recalls Jensen Huang of NVIDIA saying, about two years ago, that well over half of the chips sold were for inference (?).','Training one model uses 100,000 GPUs for two to four months, and electricity costing high millions of dollars (?).','One prompt costs a tiny fraction of a cent (?). But because so many people send prompts, inference is now the vast majority of computing (?).']],
+['Models talking about themselves','31:43',['Do not ask a model to rate its confidence, or whether race or gender influenced advice it just gave.','To answer, the model simply generates more text. It cannot see what happened inside the network earlier, any more than you can.','She says bias from the training data is certainly there. The model just cannot report on it.']],
+['Evidence, not assertions','36:53',['“Show your work” is much better than “Are you sure?”','Ask for citations, then open and check each one. She often finds that a very specific answer appears nowhere in the cited page.','Make sure the source is credible and not obviously written by AI.','Search for quotes separately. A model predicts a quote token by token, so a few words may change.']],
+['Observability','40:07',['Observability is the capacity to collect and interpret evidence about a system’s operation, behavior and performance.','What happens inside the network is still an unsolved problem. So move more of the process into the visible chat.','She gave Claude a PDF of class profiles. It reported on only 20 people, because its PDF reader stopped at 20 pages.','Her fix is one extra request: say how many students you found in the file.','She also extends “interview me”: have the AI repeat the scope of work and wait for approval before continuing.']],
+['Reasoning models','46:32',['Reasoning models iterate internally before they respond. In a chain of thought, the models are basically discussing among themselves.','This costs more tokens, because long text is generated several times for one prompt.','How much you can see varies. ChatGPT offers a summary outline, Gemini depends on the interface, and Claude reads almost like a transcript.','She asks for three quotes for a gardening book. Claude Sonnet 5, on “extra” effort, thinks for 56 seconds and considers copyright. Gemini’s thinking steps look more like an outline.']],
+['New topic, new chat','53:43',['She calls managing the context window the secret sauce of using AI skilfully.','Her bad example is one chat with relationship advice, curry recipes and calculus.','Every new prompt sends the entire chat to the model again. Old topics dilute its focus and waste tokens.']],
+['Same topic: context rot','57:21',['Staying in one chat has possible benefits. The AI keeps what it knows about your strengths and weaknesses, and the same examples and analogies.','Context rot is the downside. As history grows, it carries more weight in the next answer.','The model can get tunnel vision or odd fixations. Her example is an AI that keeps returning to SpongeBob.','In very personal chats, she says, this can reinforce conspiratorial or unhealthy thinking, even psychosis.','Old material may also no longer match your needs, and it still costs tokens.']],
+['Lost in the middle','1:01:46',['Models pay more attention to the beginning of the context (primacy bias) and the end (recency bias).','Both effects were first observed in people. The slide says researchers, including Stanford’s Percy Liang, documented them in AI in 2023.','In a long prompt, put the most important information at the beginning or the end.']],
+['Managing resources','1:04:55',['Effective, environmentally friendly and budget-friendly use often go together, though not always.','Match the model and effort to the task. Trimming 510 words to 500 does not need the strongest model.','Avoid bulky input. Paste the text instead of a screenshot of it.','Some tasks do not need an LLM. Use a calculator, the Find command or an ordinary search engine.']],
+['Know what you want','1:08:21',['Never delegate the power of knowing your own mind.','Without your direction, AI follows the path of least resistance, like a stream running downhill. You get the average of other people’s ideas.','She links this to a line by Audre Lorde about defining yourself, from <i>Sister Outsider</i> (1984).']],
+['Guard what you know','1:10:50',['The risk of delegation is becoming the boss whose interns know the business better.','After AI does a task, ask it to explain how you could do it yourself. She does this with Claude Code after it fixes a bug.','She keeps these mini-lessons in one document and reviews it from time to time.','She quotes Nemik from the series <i>Andor</i>, on how relying on Imperial technology makes people forget what they knew.']],
+['Reflection for the assignment','1:14:14',['Which one skill do you want to keep sharp while using AI?','What could give you an early warning, like a smoke detector, when that skill is slowly dulling?','Experts she interviewed found they had forgotten routine tasks. Your own sense is not enough, so you need an external alarm.']]
+].map(r=>`<section class="p"><div><h3>${r[0]}</h3>${link(r[1],'Watch from ')}</div><ul>${r[2].map(x=>`<li>${x.replaceAll('(?)',U)}</li>`).join('')}</ul></section>`).join('');
+$('adv').innerHTML=[
+['Know what you want before you start.','3:40'],['Write simply and directly, in your own voice.','4:49'],['Give your own samples and documents when you want your own style.','13:20'],['State what, who, why, how and the rubric.','19:47'],['Or ask the AI to interview you first.','22:39'],['Save a standalone prompt after a good result.','25:09'],['Ask for evidence, and open every citation.','36:53'],['Add a small check that shows the whole file was read.','44:03'],['Start a new chat for a new topic.','54:15'],['Put the key information first or last in a long prompt.','1:04:25'],['Choose a model and effort level that match the task.','1:05:54'],['Ask AI to teach you what it did, and review those lessons.','1:11:22']
+].map(r=>`<li>${r[0]} ${link(r[1])}</li>`).join('');
+rows('un',[
+['Cedro (?) '+link('3:01'),'Captions only.','A student residence at Stanford. She says its theme this year is Alice in Wonderland.'],
+['Jensen Huang: well over half of chips for inference (?) '+link('29:54'),'Spoken from memory, “maybe” two years ago.','He is the CEO of NVIDIA, which makes AI chips. The figure and date need a source.'],
+['100,000 GPUs, two to four months, high millions of dollars (?) '+link('30:30'),'Spoken only. Lecture 1 gave a wider range, tens to hundreds of thousands of GPUs.','The scale of training one large model. These are rough figures.'],
+['“Hundreds or thousands of a penny” (?) '+link('31:11'),'Captions only.','Probably “hundredths or thousandths of a penny”, the cost of one prompt.'],
+['Inference is the vast majority of compute (?) '+link('31:34'),'Spoken only.','Most AI computing now goes to using models, not training them. No source is given.'],
+['“Implemented influenced” (?) '+link('37:13'),'Captions only.','Probably just “influenced”.'],
+['A Benjamin Franklin saying (?) '+link('39:05'),'Spoken as a loose example. She does not say which one.','An American statesman and writer, often credited with famous sayings.'],
+['The 20-page limit (?) '+link('43:44'),'Spoken only. It is what Claude told her.','A limit of the PDF tool used that day. It is not a fixed limit of Claude.'],
+['New wine in new bottles (?) '+link('54:08'),'Captions only.','A saying of Jesus in the Bible, for example Matthew 9:17.'],
+['“Claude fable” (?) '+link('1:06:01'),'Captions only. The slide shows a ChatGPT menu instead.','Probably Claude Fable, a strong model from Anthropic.'],
+['“Paying for betoken” (?) '+link('1:05:29'),'Captions only.','Probably “paying per token”.'],
+['“Take a photo or screenshot” (?) '+link('1:06:45'),'The captions sound like advice to do it. The slide says the opposite.','Do not photograph the text. Copy and paste it.'],
+['“Having the I do everything” (?) '+link('1:12:17'),'Captions only.','Probably “having the AI do everything”.']]);
+rows('ok',[
+['Alice in Wonderland (1865)',link('3:12'),'A novel by Lewis Carroll. The Cheshire Cat is a character in it.'],
+['System prompt',link('7:31'),'Lời nhắc hệ thống. Instructions the company adds before your own prompt.'],
+['Transparency',link('9:51'),'Minh bạch. Publicly sharing how AI is made and used.'],
+['Grounding',link('13:20'),'Neo vào tài liệu thật. Giving the AI your own sources to work from.'],
+['Hallucination',link('14:20'),'Bịa thông tin. An answer that sounds right but is not true.'],
+['Scope of work, rubric',link('21:44'),'Phạm vi công việc, tiêu chí chấm. What to do, and how the result is judged.'],
+['“Interview me” pattern',link('24:30'),'Để AI phỏng vấn mình. The AI asks questions before it starts.'],
+['Prompt postmortem',link('27:10'),'Rút kinh nghiệm sau khi xong. Turning a long chat into one reusable prompt.'],
+['Observability',link('41:20'),'Khả năng quan sát. Seeing enough of a process to judge it.'],
+['Black box',link('41:20'),'Hộp đen. A system whose inside cannot be understood from outside.'],
+['Reasoning model, chain of thought',link('47:05'),'Mô hình suy luận, chuỗi suy nghĩ. The model writes text for itself before it answers.'],
+['Claude Sonnet 5, “Extra” effort, 56 seconds',link('51:00'),'A model from Anthropic. Effort sets how much work it does before answering.'],
+['Gemini, “Show thinking steps”',link('52:42'),'Google’s AI, and the menu item that opens its reasoning summary.'],
+['Audrey Hepburn, Doug Larson',link('52:29'),'An actor, and an American newspaper columnist. Gemini named them as sources. The slide does not prove that the quotes are theirs.'],
+['Epigraph',link('52:14'),'Đề từ. A short quote at the start of a book or chapter.'],
+['Context rot',link('58:55'),'Ngữ cảnh bị “mục”. Quality drops as a chat fills with unneeded history.'],
+['Hamlet (c. 1600)',link('58:55'),'A play by Shakespeare. The slide uses its line about something rotten.'],
+['Primacy bias, recency bias',link('1:03:25'),'Thiên lệch về cái đầu, cái cuối. The first and last items get more attention.'],
+['Lost in the middle; Percy Liang (2023)',link('1:03:25'),'Bị chìm ở giữa. Information in the middle is more easily missed. Liang is a Stanford researcher.'],
+['Dante, Inferno (c. 1320)',link('1:04:44'),'An Italian poem that opens midway through a life.'],
+['5.6 Terra, High',link('1:07:55'),'The model and effort level shown in a ChatGPT menu on the slide.'],
+['Audre Lorde, Sister Outsider (1984)',link('1:10:25'),'An American poet and essayist, and her book of essays.'],
+['Karis Nemik, Andor, “The Axe Forgets” (2022)',link('1:11:40'),'A character and an episode of a Star Wars series. Created by Tony Gilroy, written by Dan Gilroy. The slide says “Imperial tech”; the captions say “texts”.']]);
+rows('ex',[['Prompting','Briefing a tailor. “Make something nice” brings many fittings. Measurements and a photo bring one.'],['Role','Choosing which shelf of a library to read from. It does not add new books.'],['Grounding','An open-book exam instead of answering from memory.'],['Asking “are you sure?”','Asking a witness who has no memory of the event. You get an answer, but not evidence.'],['Observability','A kitchen with a window. You still cannot taste the food, but you can see if a step was skipped.'],['Context rot','A bag you never empty. What you need today is under last month’s papers.'],['Lost in the middle','A long meeting. People remember the opening and the closing best.']]);
+rows('les',[['You know the task well','“Goal: […]. My role: […]. Audience: […]. Why: […]. Limits and sources: […]. A good result means: […].”'],['You are not sure what you need','“Help me [plan an event]. Before you start, ask me 10 questions, one at a time. Then write the plan back to me and wait for my approval.”'],['You want your own style','“Here are three pieces I wrote. Write [the new one] in the same style. Take facts only from the attached sheet.”'],['You give it a long file','“First tell me how many pages and items you read. Then [do the task].”'],['Facts matter','“List each claim with its source link and the sentence that supports it. Say so if you found no source.”'],['The chat has become long','“Summarise the goal, decisions and open points, so I can start a new chat.”'],['The result is good','“Write one standalone prompt that would give this result on the first try.”'],['You want to keep the skill','“Teach me in five steps how to do this myself.” Then do it once without AI each month.']]);
+$('fc').innerHTML=[['What should you have before you type a prompt?','A clear sense of what you want.'],['What can a role not do?','Add knowledge that was not in the training data.'],['What is grounding, and what is its limit?','Giving the AI your own material. It reduces hallucination but does not eliminate it.'],['What are the five parts of a scope of work?','What, who, why, how and rubric.'],['What if you cannot write all that?','Ask the AI to interview you before it begins.'],['Why not ask “How confident are you?”','The model cannot see its earlier process. It only generates more text.'],['What should you ask for instead?','Evidence: show your work, with sources you open and check.'],['What small check shows that a file was fully read?','Ask for the total number of items found.'],['Why start a new chat for a new topic?','The whole chat is sent again each time. Old topics dilute focus and waste tokens.'],['What is context rot?','Too much history on the same topic makes answers worse, with tunnel vision and odd fixations.'],['Where should key information go in a long prompt?','At the beginning or the end, because the middle can be lost.'],['What should you never delegate?','Knowing your own mind.']].map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('');
+}</script></body></html>

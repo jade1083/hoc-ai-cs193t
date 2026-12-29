@@ -7,6 +7,7 @@ Read online: https://jade1083.github.io/hoc-ai-cs193t/
 | Lesson | Topic | Notes | Source video |
 |---|---|---|---|
 | 1 | How AI chatbots work | [English](https://jade1083.github.io/hoc-ai-cs193t/lesson-1-en/) | [YouTube](https://www.youtube.com/watch?v=I7zvCSGMkoc) |
+| 2 | How to prompt AI well | [English](https://jade1083.github.io/hoc-ai-cs193t/lesson-2-en/) | [YouTube](https://www.youtube.com/watch?v=Qhf1mp74tbk) |
 
 Part A of each page restates only the lecture and its slides. Uncertain names and numbers are marked (?). Part B is added study help, not the lecturer's words.
 

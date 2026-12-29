@@ -2,5 +2,51 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stanford CS193T study notes</title>
-<meta http-equiv="refresh" content="0; url=lesson-1-en/">
-</head><body><p><a href="lesson-1-en/">Open the lesson 1 notes</a></p></body></html>
+<meta name="claude:search" content="Home page for English study notes on Stanford CS193T, Thinking with AI, with links to lesson 1 and lesson 2.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.7em 0;max-width:68ch}a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}.hero a{color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.flow>div{border:3px solid #fff;border-radius:8px;padding:18px}
+.flow h3{margin-bottom:12px}.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{background:#fff;color:#111318;border-radius:5px;padding:10px 14px;line-height:1.4;margin:0}
+.flow li b{display:block}.flow .hot{background:var(--yel)}
+.loop{font-weight:600;margin:12px 0 0}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 0;font-weight:600;font-size:14px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+.p p:first-child{margin-top:0}.t{font-size:14px}
+.plain{background:var(--soft);padding:12px 16px;border-radius:4px}
+.b2{background:var(--soft)}
+.guess{list-style:none;padding:0;margin:28px 0 0;max-width:none}
+.guess li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.guess>li>b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}
+.guess strong{font-size:20px}
+li{margin:.4em 0}ol,ul{padding-left:1.3em;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+@media(max-width:760px){.flow,.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}td:first-child{font-size:18px}}
+.u{background:var(--yel);color:#111318;border-radius:3px;padding:0 4px;white-space:nowrap}.tag{display:inline-block;background:var(--slab);color:#fff;font-weight:600;padding:6px 14px;border-radius:4px;margin:0 0 26px}.sp{margin-top:32px}.p ul{margin:0}.p li:first-child{margin-top:0}td .t{font-weight:400;white-space:nowrap}
+</style></head><body>
+<header class="band hero"><div class="in"><h1>Stanford CS193T study notes</h1>
+<p>English notes for “Thinking with AI”, taught by Cynthia Bailey (autumn 2026). Each page has the lecture itself, then separate study help by Claude.</p></div></header>
+<main class="band"><div class="in">
+<section class="p"><div><h2>Lesson 1</h2></div><div><h3><a href="lesson-1-en/">How AI chatbots work</a></h3><p>Next-token prediction, training, context windows, and why AI hallucinates and flatters.</p><p>Memory key: GUESS</p></div></section>
+<section class="p"><div><h2>Lesson 2</h2></div><div><h3><a href="lesson-2-en/">How to prompt AI well</a></h3><p>Clear requests, evidence instead of promises, context rot, and keeping your own voice.</p><p>Memory key: PROMPT</p></div></section>
+<p class="t">A yellow <b class="u">(?)</b> marks a name, term or number that could not be confirmed. Source videos: <a href="https://www.youtube.com/playlist?list=PLDrJO3v_iAZY">Stanford Online on YouTube</a>.</p>
+</div></main></body></html>
