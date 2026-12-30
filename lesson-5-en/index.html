@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS193T lesson 5 notes</title>
+<meta name="claude:search" content="English study notes for lesson 5 of Stanford CS193T, Thinking with AI: Connectors, the analyze–act–observe loop, the elephant and the goldfish, and what could go wrong. Part A restates only the lecture and slides and marks uncertain items with a question mark. Part B holds added explanations, prompts, the AGENT memory key and flashcards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.7em 0;max-width:68ch}a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}.hero a{color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.flow>div{border:3px solid #fff;border-radius:8px;padding:18px}
+.flow h3{margin-bottom:12px}.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{background:#fff;color:#111318;border-radius:5px;padding:10px 14px;line-height:1.4;margin:0}
+.flow li b{display:block}.flow .hot{background:var(--yel)}
+.loop{font-weight:600;margin:12px 0 0}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 0;font-weight:600;font-size:14px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+.p p:first-child{margin-top:0}.t{font-size:14px}
+.plain{background:var(--soft);padding:12px 16px;border-radius:4px}
+.b2{background:var(--soft)}
+.guess{list-style:none;padding:0;margin:28px 0 0;max-width:none}
+.guess li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.guess>li>b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}
+.guess strong{font-size:20px}
+li{margin:.4em 0}ol,ul{padding-left:1.3em;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+@media(max-width:760px){.flow,.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}td:first-child{font-size:18px}}
+.u{background:var(--yel);color:#111318;border-radius:3px;padding:0 4px;white-space:nowrap}.tag{display:inline-block;background:var(--slab);color:#fff;font-weight:600;padding:6px 14px;border-radius:4px;margin:0 0 26px}.sp{margin-top:32px}.p ul{margin:0}.p li:first-child{margin-top:0}td .t{font-weight:400;white-space:nowrap}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>How AI agents work: lecture 5 notes</h1>
+<p>Stanford CS193T, “Thinking with AI” (autumn 2026), taught by Cynthia Bailey. The page has two separate halves, so you always know whose words you are reading.</p>
+<div class="flow"><div><h3>Part A: the lecturer</h3><ol><li><b>Only what was said or shown</b>Restated from the captions and the slides visible in the video. No added examples.</li><li class="hot"><b>(?) means not certain</b>A name, term or number that no slide seen confirms, or where the sources disagree.</li></ol></div>
+<div><h3>Part B: study help by Claude</h3><ol><li><b>Not from the lecture</b>Plain explanations, comparisons, ready-to-use prompts, the memory key and flashcards. Do not quote these as the lecturer’s words.</li></ol></div></div>
+</div></header>
+<nav aria-label="Contents"><div><a href="../">All lessons</a><a href="#summary">A1. Summary</a><a href="#parts-a">A2. Part by part</a><a href="#lessons-a">A3. Her advice</a><a href="#check">A4. Names and terms</a><a href="#explain">B1. Explanation</a><a href="#lessons-b">B2. Lessons</a><a href="#remember">B3. Memory key</a><a href="#cards">B4. Flashcards</a></div></nav>
+<main>
+<div class="band"><div class="in">
+<p class="tag">Part A. From the lecture</p>
+<div id="summary"><h2>A1. Summary</h2><div id="sm"></div></div>
+<div id="parts-a" class="gap"><h2>A2. The lecture, part by part</h2><div id="pa"></div></div>
+<div id="lessons-a" class="gap"><h2>A3. Advice from the lecturer</h2><ul id="adv"></ul></div>
+<div id="check" class="gap"><h2>A4. Names, terms and numbers checked</h2>
+<p>These were checked against slides that appear in the video, sampled every 20 seconds. When the camera shows the lecturer or a slide changes quickly, some text may have been missed. The audio itself was not listened to, and claims were not checked against outside sources.</p>
+<h3 class="sp">Not certain (?)</h3><table><thead><tr><th>Item</th><th>What the source shows</th><th>What it probably means</th></tr></thead><tbody id="un"></tbody></table>
+<h3 class="sp">Confirmed on a slide</h3><table><thead><tr><th>Item</th><th>Where</th><th>Meaning (Claude’s explanation)</th></tr></thead><tbody id="ok"></tbody></table><p>“Least-privilege access” (quyền tối thiểu) was spoken but not seen on a slide.</p></div>
+</div></div>
+
+<div class="band b2"><div class="in"><p class="tag">Part B. Added by Claude, not from the lecture</p>
+<div id="explain"><h2>B1. Explanation in plain words</h2><p>These comparisons are Claude’s own. The lecturer did not use them.</p>
+<table><thead><tr><th>Idea</th><th>Think of it like this</th></tr></thead><tbody id="ex"></tbody></table></div>
+<div id="lessons-b" class="gap"><h2>B2. Lessons for daily work</h2><p>Claude wrote these prompts and tips, based on the ideas in Part A. Replace the words in [brackets].</p>
+<table><thead><tr><th>When</th><th>Try this</th></tr></thead><tbody id="les"></tbody></table></div>
+<div id="remember" class="gap"><h2>B3. Remember it with one word: AGENT</h2><ol class="guess" id="ky"></ol></div>
+<div id="cards" class="gap"><h2>B4. Flashcards and review plan</h2><p>Say the answer aloud, then open the card. Review today, tomorrow, on day 3 and on day 7, about 10 minutes each time.</p><div id="fc"></div></div>
+</div></div></main>
+<footer class="band hero"><div class="in" style="font-size:14px">Source for Part A: <a href="https://www.youtube.com/watch?v=ho00IesajkY">How AI Agents Work: Connectors, MCP & Agent Safety, Stanford CS193T Lecture 5</a>, Stanford Online. Restated, not a word-for-word transcript. <a href="../lesson-4-en/">Lesson 4 notes</a> · <a href="../lesson-6-en/">Lesson 6 notes</a></div></footer>
+<script>{
+const D={n:5,v:'ho00IesajkY',h1:'How AI agents work: lecture 5 notes',by:'taught by Cynthia Bailey',src:'How AI Agents Work: Connectors, MCP & Agent Safety, Stanford CS193T Lecture 5',who:'the lecturer',
+card:'Connectors, the analyze–act–observe loop, the elephant and the goldfish, and what could go wrong.',
+sum:['A connector gives an AI tool permission to reach your other apps, such as email or a calendar. The AI can then read data there or act for you.','Under the hood nothing magical changes. The model still predicts the next token. Some of the text it writes is a structured request, which software turns into an action.','An agent repeats a loop: analyze, act, observe. It needs a clear stopping condition, and you must decide when a human checks its work.','A strong professional method uses two roles. The “elephant” knows everything and writes a detailed plan. A “goldfish” with no memory tests whether the plan is complete.','Before you start an agent, ask what is the worst that could happen. Most danger comes from giving it more access than the task needs.'],
+parts:[
+['This week’s tools','0:00',['The three topics are connectors, agentic workflow patterns and agent safety.','Stanford has approved connectors for tools such as Gmail, Outlook, Slack, Google Drive and GitHub. Each works with at least one of ChatGPT, Claude and Gemini.']],
+['What is a connector?','2:26',['It is an access permission that plugs an AI tool into another app or account.','The AI can bring your data directly into its context, or take actions on your behalf.']],
+['One email, three ways','3:22',['The task is to soften the tone of critical feedback to a coworker.','<b>No connectors:</b> you copy both emails into the chat, ask for a revision, check it, copy it back and send. You take every action.','<b>With connectors:</b> the AI finds and revises the email. You check it and press send.','<b>Extreme:</b> the AI finds, revises and sends it alone.','Generative AI focuses on making content. Agentic AI focuses on taking actions.']],
+['Agentic AI is still next-token prediction','7:20',['She does not love the term “agentic AI”, because it sounds more different than it is.','Sometimes the model writes text for software instead of for a person. This is a tool call, in a strict format called JSON.','Her example is a request for the weather in San Francisco.','The neural network and its training do not change.']],
+['The weather example, step by step','10:46',['Switching on a connector adds instructions to the context window.','You ask what to wear. The model decides that the weather would help, and writes a request.','A part she calls the connector manager sends the request and puts the answer back in the context.','The model runs again and now replies to you: a perfect day for a fleece.','The system is called the Model Context Protocol (MCP). The outside tools are called MCP servers.']],
+['The anatomy of an agent','18:02',['It is a detailed scope of work, as in lecture 2. Define seven things: goal, context, tools, permissions, memory, actions and stopping conditions.','Her example is an agent that schedules a team dinner.','Permission questions include whether it may see other people’s calendars, and whether you approve messages first.','It stops when everyone has confirmed. After three failed tries, it asks you for help.']],
+['The analyze–act–observe loop','23:59',['<b>Analyze:</b> look at the context and decide if an action is needed.','<b>Act:</b> write the request for the connector.','<b>Observe:</b> check that it worked and had the intended effect. The model may, for example, invent a wrong function name.','What sets agents apart is that this loop repeats on its own until a stopping condition ends it.']],
+['Human in the loop','27:41',['Decide when the human is informed, and when the human can control or stop progress.','The three email workflows differ mainly in this.']],
+['The elephant','29:42',['The method comes from Dave Rensin, a distinguished engineer at Google. It was made for software, but could suit other projects with a lot of business context.','The elephant is a chat with a long memory. It interviews you for 30 to 40 minutes.','It then writes a detailed scope of work of 4 to 6 pages: about half task description and half quality criteria.']],
+['The goldfish','35:42',['The goldfish is a new chat that knows nothing about the project. It can read only the document and the sources cited in it.','Its job is to judge whether agents could do the task from that document alone, without questions.','This is strategic withholding from lecture 3. Its lack of memory is its strength.']],
+['The elephant and goldfish loop','38:28',['If the goldfish has questions, the document fails the test. Update it and try a new goldfish.','Stop when a new goldfish has no meaningful questions.','A human should then read the document before other agents begin the work.']],
+['What’s the worst that could happen?','41:44',['<b>Reporting a window leak:</b> an agent with all your photos might send a private one, or a passport photo. It could also repeat emails or sound rude.','<b>Answering recruiters:</b> messages and web pages may contain prompt injection.','<b>Cleaning a disk:</b> an agent that may permanently delete old files could remove important programs or precious photos.','In all three, the permissions are broader than the task needs. The principle is least-privilege access: give an agent only the access it needs.','For the disk, a safer design lists files and lets you approve them first.']],
+['Curious pessimism','57:35',['She recommends an excited, curious kind of pessimism. Asking how badly things could go helps you add protections early.']]],
+adv:[['Keep the final “send” for yourself unless you accept the risk.','6:14'],['Define all seven parts of an agent before you use it.','19:11'],['Always set a stopping condition.','21:12'],['Decide where the human is informed and can stop the work.','27:41'],['Test your plan with a fresh chat that knows nothing.','38:48'],['Read the final plan yourself before agents start.','41:17'],['Ask what is the worst that could happen.','43:02'],['Give no more access than the task needs.','53:17'],['Review a list before anything is permanently deleted.','51:35']],
+un:[['Dave “Resnick” (?) 30:08','The captions say Resnick. The slide says Dave Rensin, though one line on it spells “Resnin”.','Dave Rensin, an engineer at Google. The lecture 6 slide also says Rensin.'],['Medium post on the method (?) 30:00','Spoken only. No title is given.','The original article. Search for his name with “elephant” and “goldfish”.'],['“Constructor instructions” (?) 12:04','Captions only.','Probably “connector instructions”, as on the slide.'],['“Connection Manager” (?) 14:38','She uses both names. The slide says connector manager, and she says it is not a technical term.','The software between the model and the tools.'],['Prompt injection on LinkedIn (?) 56:17','A story she has heard. No source is given.','People ask a suspected bot for a minestrone recipe to see if it obeys.']],
+ok:[['Connector','2:48','Kết nối. Permission for AI to use another app.'],['E.M. Forster, Howards End (1910)','2:28','An English novel. The slide quotes its phrase “Only connect!”'],['Agentic AI','5:48','AI biết hành động. AI that takes actions, not only writes.'],['Tool call','8:08','Lệnh gọi công cụ. Text from the model that asks software to do something.'],['JSON','8:08','A strict text format that programs can read.'],['MCP, MCP server','17:08','Giao thức ngữ cảnh mô hình. A common way for AI models to talk to outside tools.'],['Stopping condition','24:28','Điều kiện dừng. The rule that ends the agent’s work.'],['T.S. Eliot, “Little Gidding” (1943)','24:08','A poem about exploring and returning to the start.'],['Analyze–act–observe loop','24:28','Vòng lặp phân tích, hành động, quan sát.'],['Human in the loop','27:48','Có người kiểm soát. A person is informed or approves at key steps.'],['Elephant and goldfish','29:48','Voi và cá vàng. One chat remembers everything, the other knows nothing.'],['Mary Shelley, Frankenstein (1818)','42:28','A novel about a creation that escapes its creator’s control.'],['CISO','42:48','Giám đốc an ninh thông tin. The person responsible for a company’s information security.']],
+okn:'“Least-privilege access” (quyền tối thiểu) was spoken but not seen on a slide.',
+ex:[['Connector','Giving an assistant a key to one room. Choose the room with care.'],['Tool call','The model writes an order slip. It does not cook. The kitchen, which is the software, does.'],['Agent loop','Cooking soup: taste, add salt, taste again, and stop when it is right.'],['Stopping condition','A taxi with no destination keeps driving, and the meter keeps running.'],['Goldfish test','Give a recipe to someone who has never cooked. Their questions show you what is missing.'],['Least privilege','To water your plants, a neighbour needs the garden key, not the safe.']],
+les:[['Before you build any agent','“Goal: […]. Context: […]. Tools: […]. Permissions: […]. Memory: […]. Actions: […]. Stop when: […], or ask me after [3] tries.”'],['Email and messages','“Draft only. Do not send. Show me the text and the recipient first.”'],['Cleaning files','“List files older than six months with size and folder. Delete nothing until I approve the list.”'],['Testing a plan (goldfish)','In a new chat: “Read only this document. What would you still need to ask before you could do the work?”'],['Safety check','“Act as a cautious security officer. What are the five worst things this agent could do, and how do I prevent each one?”'],['Turning on a connector','Give access to one folder or account at first. Switch it off when you finish.']],
+key:'AGENT',keys:[['Aim: set a clear goal.','Say exactly what finished means.'],['Give little access.','Only what the task needs.'],['Empty-memory test.','Let a goldfish find the gaps in your plan.'],['Name the stopping point.','Say when it stops or asks for help.'],['Take part in the loop.','A human checks before serious actions.']],
+fc:[['What is a connector?','Permission for an AI tool to use another app or account.'],['How do generative and agentic AI differ?','One focuses on content, the other on actions. Both still predict tokens.'],['What is a tool call?','Structured text from the model that software turns into an action.'],['Name the seven parts of an agent.','Goal, context, tools, permissions, memory, actions and stopping conditions.'],['What are the three steps of the loop?','Analyze, act, observe.'],['What does the elephant do?','It interviews you and writes a detailed scope of work.'],['Why must the goldfish know nothing?','So it can show whether the document is complete by itself.'],['What was wrong in all three risky examples?','The permissions were broader than the task needed.'],['Where could prompt injection enter the recruiter agent?','Through LinkedIn messages and web pages.']]};
+const $=i=>document.getElementById(i),U='<b class="u">(?)</b>',u=x=>x.replaceAll('(?)',U);
+const tm=x=>x.split(':').reduce((s,n)=>s*60+ +n,0),link=(x,p='')=>`<a class="t" href="https://www.youtube.com/watch?v=${D.v}&t=${tm(x)}s">${p}${x}</a>`;
+const rows=(i,a)=>$(i).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${u(c)}</td>`).join('')}</tr>`).join('');
+$('sm').innerHTML=D.sum.map(x=>`<p>${u(x)}</p>`).join('');
+$('pa').innerHTML=D.parts.map(r=>`<section class="p"><div><h3>${u(r[0])}</h3>${link(r[1],'Watch from ')}</div><ul>${r[2].map(x=>`<li>${u(x)}</li>`).join('')}</ul></section>`).join('');
+$('adv').innerHTML=D.adv.map(r=>`<li>${u(r[0])} ${link(r[1])}</li>`).join('');
+rows('un',D.un.map(([a,b,c])=>[a.replace(/ ([\d:]+)$/,(m,t)=>' '+link(t)),b,c]));
+const T=(i,a)=>{if(a)rows(i,a.map(r=>[r[0],link(r[1]),r[2]]))};T('ok',D.ok);T('okx',D.okx);
+rows('ex',D.ex);rows('les',D.les);
+$('ky').innerHTML=D.keys.map((k,i)=>`<li><b>${D.key[i]}</b><span><strong>${k[0]}</strong><br>${k[1]}</span></li>`).join('');
+$('fc').innerHTML=D.fc.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('');
+}</script></body></html>

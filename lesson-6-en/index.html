@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS193T lesson 6 notes</title>
+<meta name="claude:search" content="English study notes for lesson 6 of Stanford CS193T, Thinking with AI: Building software with plain English, watching an AI tool after launch, and testing whether it really works. Part A restates only the lecture and slides and marks uncertain items with a question mark. Part B holds added explanations, prompts, the BUILD memory key and flashcards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.7em 0;max-width:68ch}a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}.hero a{color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.flow>div{border:3px solid #fff;border-radius:8px;padding:18px}
+.flow h3{margin-bottom:12px}.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{background:#fff;color:#111318;border-radius:5px;padding:10px 14px;line-height:1.4;margin:0}
+.flow li b{display:block}.flow .hot{background:var(--yel)}
+.loop{font-weight:600;margin:12px 0 0}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 0;font-weight:600;font-size:14px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+.p p:first-child{margin-top:0}.t{font-size:14px}
+.plain{background:var(--soft);padding:12px 16px;border-radius:4px}
+.b2{background:var(--soft)}
+.guess{list-style:none;padding:0;margin:28px 0 0;max-width:none}
+.guess li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.guess>li>b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}
+.guess strong{font-size:20px}
+li{margin:.4em 0}ol,ul{padding-left:1.3em;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+@media(max-width:760px){.flow,.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}td:first-child{font-size:18px}}
+.u{background:var(--yel);color:#111318;border-radius:3px;padding:0 4px;white-space:nowrap}.tag{display:inline-block;background:var(--slab);color:#fff;font-weight:600;padding:6px 14px;border-radius:4px;margin:0 0 26px}.sp{margin-top:32px}.p ul{margin:0}.p li:first-child{margin-top:0}td .t{font-weight:400;white-space:nowrap}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>Vibe coding, AI risk and evaluation: lecture 6 notes</h1>
+<p>Stanford CS193T, “Thinking with AI” (autumn 2026), taught by Cynthia Bailey. The page has two separate halves, so you always know whose words you are reading.</p>
+<div class="flow"><div><h3>Part A: the lecturer</h3><ol><li><b>Only what was said or shown</b>Restated from the captions and the slides visible in the video. No added examples.</li><li class="hot"><b>(?) means not certain</b>A name, term or number that no slide seen confirms, or where the sources disagree.</li></ol></div>
+<div><h3>Part B: study help by Claude</h3><ol><li><b>Not from the lecture</b>Plain explanations, comparisons, ready-to-use prompts, the memory key and flashcards. Do not quote these as the lecturer’s words.</li></ol></div></div>
+</div></header>
+<nav aria-label="Contents"><div><a href="../">All lessons</a><a href="#summary">A1. Summary</a><a href="#parts-a">A2. Part by part</a><a href="#lessons-a">A3. Her advice</a><a href="#check">A4. Names and terms</a><a href="#explain">B1. Explanation</a><a href="#lessons-b">B2. Lessons</a><a href="#remember">B3. Memory key</a><a href="#cards">B4. Flashcards</a></div></nav>
+<main>
+<div class="band"><div class="in">
+<p class="tag">Part A. From the lecture</p>
+<div id="summary"><h2>A1. Summary</h2><div id="sm"></div></div>
+<div id="parts-a" class="gap"><h2>A2. The lecture, part by part</h2><div id="pa"></div></div>
+<div id="lessons-a" class="gap"><h2>A3. Advice from the lecturer</h2><ul id="adv"></ul></div>
+<div id="check" class="gap"><h2>A4. Names, terms and numbers checked</h2>
+<p>These were checked against slides that appear in the video, sampled every 20 seconds. When the camera shows the lecturer or a slide changes quickly, some text may have been missed. The audio itself was not listened to, and claims were not checked against outside sources.</p>
+<h3 class="sp">Not certain (?)</h3><table><thead><tr><th>Item</th><th>What the source shows</th><th>What it probably means</th></tr></thead><tbody id="un"></tbody></table>
+<h3 class="sp">Confirmed on a slide</h3><table><thead><tr><th>Item</th><th>Where</th><th>Meaning (Claude’s explanation)</th></tr></thead><tbody id="ok"></tbody></table></div>
+</div></div>
+
+<div class="band b2"><div class="in"><p class="tag">Part B. Added by Claude, not from the lecture</p>
+<div id="explain"><h2>B1. Explanation in plain words</h2><p>These comparisons are Claude’s own. The lecturer did not use them.</p>
+<table><thead><tr><th>Idea</th><th>Think of it like this</th></tr></thead><tbody id="ex"></tbody></table></div>
+<div id="lessons-b" class="gap"><h2>B2. Lessons for daily work</h2><p>Claude wrote these prompts and tips, based on the ideas in Part A. Replace the words in [brackets].</p>
+<table><thead><tr><th>When</th><th>Try this</th></tr></thead><tbody id="les"></tbody></table></div>
+<div id="remember" class="gap"><h2>B3. Remember it with one word: BUILD</h2><ol class="guess" id="ky"></ol></div>
+<div id="cards" class="gap"><h2>B4. Flashcards and review plan</h2><p>Say the answer aloud, then open the card. Review today, tomorrow, on day 3 and on day 7, about 10 minutes each time.</p><div id="fc"></div></div>
+</div></div></main>
+<footer class="band hero"><div class="in" style="font-size:14px">Source for Part A: <a href="https://www.youtube.com/watch?v=0Uk4uLjuEeY">Vibe Coding, AI Risk & AI Evaluation, Stanford CS193T Lecture 6</a>, Stanford Online. Restated, not a word-for-word transcript. <a href="../lesson-5-en/">Lesson 5 notes</a> · <a href="../lesson-7-en/">Lesson 7 notes</a></div></footer>
+<script>{
+const D={n:6,v:'0Uk4uLjuEeY',h1:'Vibe coding, AI risk and evaluation: lecture 6 notes',by:'taught by Cynthia Bailey',src:'Vibe Coding, AI Risk & AI Evaluation, Stanford CS193T Lecture 6',who:'the lecturer',
+card:'Building software with plain English, watching an AI tool after launch, and testing whether it really works.',
+sum:['Vibe coding means asking AI to write software from plain language. One smart use is to build a small tool once, so that you no longer need AI for that task.','Her process has three steps: prepare a detailed scope of work, let a fresh chat build it, then let another fresh chat review it critically. You stay involved even if you cannot read code.','Launch is not the end. Conditions change, people try to trick the tool, and results can look perfect when important data is missing.','The US government’s NIST framework gives four ideas for managing AI risk: map, measure, manage and govern.','To evaluate an AI tool, you need to know what is really true. Many datasets are only a convenient substitute for the truth.'],
+parts:[
+['What is vibe coding?','0:52',['Andrej Karpathy, a co-founder of OpenAI and former AI lead at Tesla, coined the term in February 2025.','It spread fast and gained a bad reputation, because careless use led to security holes and code that was hard to maintain.','Careful professional work is sometimes called agentic engineering. In this class, vibe coding means any AI code generation.']],
+['Let AI write itself out of the task','3:36',['Suppose you often check what bills your member of Congress has written. You could ask an AI every time.','Or you could use AI once to build a small dashboard, then just open the dashboard.','This saves computing, money and energy.']],
+['A three-step process','7:11',['<b>Prepare:</b> write a detailed scope of work with the elephant and goldfish method.','<b>Build:</b> give it to a fresh chat in a coding tool such as Claude Code or Codex. If it asks something you do not understand, ask for a short lesson before you decide.','<b>Review:</b> give the scope and the code to another fresh chat. Say that you suspect the code is poor or does not follow the plan, so it does not just praise it.','A small experiment does not need all this. Research or other serious work does.']],
+['Questions about testing and context','13:52',['Tests should be planned in the scope of work, in the part about quality. The agents can then check themselves as they build.','Special constraints from a larger project should also be written in the scope, with links to the relevant files.']],
+['After launch: why tools still fail','16:35',['<b>Change in conditions:</b> the world no longer matches the data from the past. This is called distribution shift.','<b>Malicious interference:</b> people try tricks once they know AI is involved. Her class tested an AI grader on years of old homework, but old homework had no notes asking the AI for full marks.','<b>Ongoing changes:</b> a tool that keeps adjusting its own weights is especially hard to predict. Many military AI experts say that weapons should never be able to adapt or replicate by themselves.']],
+['The perfect system that may not be perfect','24:42',['A company fires people after 3 months if AI predicts poor work in the next 9 months.','In testing, the AI was flawless. After 12 months, everyone who stayed had performed well.','But nobody knows how the fired people would have performed. This gap is called survivorship bias, and the missing case is the counterfactual.','One solution is to fire only a random 75% (?) of those the AI selects, and see how the others perform.']],
+['The NIST AI Risk Management Framework','30:28',['NIST is a US agency for standards. Congress ordered the framework in 2021, and it was released in 2023.','It is less a measuring stick than a set of questions for each organization to ask itself.','<b>Map</b> the risks and the people affected. <b>Measure</b> them, often in new ways. <b>Manage</b> them with real action.','<b>Govern</b> sits in the centre. It means building a culture of care, so that policies do not lie unread in a drawer.']],
+['The whole life of a product','40:09',['Think about risk from the first design, not the morning after launch.','Plan the ending too. She once moved into an office where a closed business had left sensitive customer files.']],
+['Rules for data at Stanford','43:06',['Stanford sorts data into low, moderate and high risk. Each AI tool is approved only for certain types.','One guideline works like a golden rule: do not put data about others into AI if you would not want them to do the same to you.','She applies this widely: tracking cameras, data centers near homes, AI recommendation letters, creative work used for training, and prices or pay set from personal data.']],
+['Evaluating AI','51:11',['<b>Evals</b> ask about the model’s behaviour. Is it biased? How often does it hallucinate?','<b>Product metrics</b> ask about business success, such as the number of users. They are mostly outside this class.','Many questions are subjective or hard to check. LLM-as-judge uses one LLM to grade another at scale.','Benchmarks are shared standard tests. Hugging Face and Kaggle host many of them.']],
+['What is the truth?','58:09',['Ground truth is what is really true in the world. Datasets only come close.','Ruha Benjamin’s example is a crime app based on police records. The records also reflect where police choose to look, not only where crimes happen.','A dataset of convenience was made for another purpose and is cheap and easy to use. Companies often settle for one.']],
+['Case study: Twitter’s photo cropping','1:04:48',['In 2020 Twitter used an algorithm to choose the most important part of a tall photo.','Users tested pictures with two faces. It chose Mitch McConnell over Barack Obama, even when their positions were swapped.','People repeated the test with other pairs, and even cartoons, with similar results (?). More testing before launch would have helped.','She ends by asking what you would like to test in the AI tools you use.']]],
+adv:[['Build a simple tool once for a task you repeat often.','3:36'],['Match the process to how serious the project is.','8:14'],['Ask for a quick lesson when the AI’s question is too technical.','11:32'],['Let a fresh, sceptical chat review the work.','13:10'],['Plan tests before you build.','14:30'],['Keep monitoring after launch.','18:05'],['Ask what your data cannot show you.','28:14'],['Think about data at the end of a product’s life.','41:40'],['Follow your organization’s data rules, not only your instincts.','44:32'],['Apply the golden rule to other people’s data.','46:37']],
+un:[['Fire only 75% (?) 29:25','Spoken only.','An example figure. The idea is to keep a random part of the group for comparison.'],['“VB coding”, “vibr coding” (?) 0:58','Captions only. The slide says vibe coding.','The same term.'],['Marcus “Cofer” (?) 48:21','Captions only.','Markus Covert, a guest on the earlier panel.'],['“Flock cameras” (?) 47:56','The slide says ALPR cameras.','Flock is a company that sells cameras that read number plates. ALPR means automatic licence plate recognition.'],['200 extra students (?) 20:57','Spoken only.','The unexpected growth of her other class.'],['Higher prices for tired customers, lower pay for people in debt (?) 49:18','She says real companies do this. The slide only asks if you would want it.','Pricing or pay based on personal data. Look for a source before you repeat it as fact.'],['Citizen was first called Vigilante (?) 1:00:33','Spoken only.','Citizen is a US safety alert app.'],['ChatGPT 6.0 and Claude Fable (?) 57:44','Spoken as examples of models to compare.','Models from OpenAI and Anthropic.'],['“Racial bias every time” (?) 1:07:59','She asks the class to guess the result and does not state it fully. The slide shows pairs of faces.','The point is that the crop seemed to favour lighter-skinned faces.']],
+ok:[['Claude Code, ChatGPT Codex','0:48','AI tools that write and edit code.'],['Andrej Karpathy, February 2025','1:08','The AI researcher who coined “vibe coding”.'],['Agentic engineering','2:57','A name for careful, professional AI-assisted coding.'],['Post-deployment','17:08','Giai đoạn sau khi ra mắt. The time when a tool is in real use.'],['Distribution shift','17:08','Dữ liệu thực tế lệch khỏi dữ liệu cũ. The world has changed since the training data.'],['Survivorship bias','28:28','Thiên lệch người sống sót. You see only the cases that remained.'],['Counterfactual','28:28','Trường hợp giả định ngược lại. What would have happened if you had acted differently.'],['NIST AI RMF (2023)','32:08','A US guide to managing AI risk. NIST belongs to the Department of Commerce.'],['Map, Measure, Manage, Govern','34:28','Nhận diện, đo lường, xử lý, quản trị.'],['Decommissioning','40:08','Ngừng sử dụng. Safely closing a product and its data.'],['Eval','51:48','Bài đánh giá mô hình. A test of how a model behaves.'],['LLM-as-judge','54:08','Dùng AI chấm AI. One model grades another.'],['Benchmark','56:08','Bài kiểm tra chuẩn. A shared test for comparing models.'],['Ground truth','58:28','Sự thật gốc. What is actually true.'],['Ruha Benjamin','59:28','A Princeton sociologist who writes about race and technology. The slide shows her phrase “The New Jim Code”.'],['Dataset of convenience','1:03:48','Bộ dữ liệu tiện tay. Data chosen because it is easy to get.']],
+ex:[['Writing AI out of the task','Instead of phoning a chef each morning, ask once for the recipe.'],['Fresh reviewer','You do not proofread your own letter well. A stranger sees the mistakes.'],['Distribution shift','A map from ten years ago. It was correct, but the roads have changed.'],['Survivorship bias','Asking only the guests who stayed whether the party was good.'],['Ground truth and records','A fishing map made from where people fished, not from where the fish are.'],['Golden rule for data','Before you paste someone’s details, imagine they are pasting yours.']],
+les:[['You repeat a task every week','“Could a simple spreadsheet or small web page do this without AI each time? If so, help me build it.”'],['You want a small website or tool','“Interview me first. Then write a scope of work with goal, users, features, limits and tests.”'],['AI asks a technical question','“Explain these options for a beginner in five lines. What changes for me with each one?”'],['Reviewing the result','In a new chat: “I suspect this work does not follow the plan. Check it against the plan and list every problem.”'],['Results look perfect','Ask: “Who or what is missing from this data?”'],['Testing an AI tool','Write 20 real questions with known answers. Run them again after every change.']],
+key:'BUILD',keys:[['Brief it well.','Start with a detailed scope of work.'],['Use a fresh chat to build.','Give it only the plan.'],['Inspect with a sceptical chat.','Ask it to find faults.'],['Look again after launch.','Conditions and users change.'],['Doubt easy data.','Ask what the truth is and what is missing.']],
+fc:[['What is vibe coding?','Using AI to create software from plain-language instructions.'],['How can AI write itself out of a task?','Use it once to build a tool, then use the tool.'],['What are the three steps?','Prepare, vibe code, review.'],['How do you avoid flattery in a code review?','Use a fresh chat, and say you suspect problems.'],['Name three reasons tools fail after launch.','Changed conditions, malicious interference and ongoing changes to the tool.'],['What was missing in the employee example?','How the fired people would have performed.'],['What are the four parts of the NIST framework?','Map, measure, manage and govern.'],['What is LLM-as-judge?','Using one LLM to grade another LLM’s answers.'],['Why are police records not ground truth?','They show only recorded crimes, and depend on where police look.'],['What is a dataset of convenience?','Data made for another purpose, used because it is cheap and easy.']]};
+const $=i=>document.getElementById(i),U='<b class="u">(?)</b>',u=x=>x.replaceAll('(?)',U);
+const tm=x=>x.split(':').reduce((s,n)=>s*60+ +n,0),link=(x,p='')=>`<a class="t" href="https://www.youtube.com/watch?v=${D.v}&t=${tm(x)}s">${p}${x}</a>`;
+const rows=(i,a)=>$(i).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${u(c)}</td>`).join('')}</tr>`).join('');
+$('sm').innerHTML=D.sum.map(x=>`<p>${u(x)}</p>`).join('');
+$('pa').innerHTML=D.parts.map(r=>`<section class="p"><div><h3>${u(r[0])}</h3>${link(r[1],'Watch from ')}</div><ul>${r[2].map(x=>`<li>${u(x)}</li>`).join('')}</ul></section>`).join('');
+$('adv').innerHTML=D.adv.map(r=>`<li>${u(r[0])} ${link(r[1])}</li>`).join('');
+rows('un',D.un.map(([a,b,c])=>[a.replace(/ ([\d:]+)$/,(m,t)=>' '+link(t)),b,c]));
+const T=(i,a)=>{if(a)rows(i,a.map(r=>[r[0],link(r[1]),r[2]]))};T('ok',D.ok);T('okx',D.okx);
+rows('ex',D.ex);rows('les',D.les);
+$('ky').innerHTML=D.keys.map((k,i)=>`<li><b>${D.key[i]}</b><span><strong>${k[0]}</strong><br>${k[1]}</span></li>`).join('');
+$('fc').innerHTML=D.fc.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('');
+}</script></body></html>

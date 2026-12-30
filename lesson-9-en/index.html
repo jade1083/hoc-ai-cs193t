@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS193T lesson 9 notes</title>
+<meta name="claude:search" content="English study notes for lesson 9 of Stanford CS193T, Thinking with AI: Who owns what in the age of AI, what creators ask for, and why fast growth is hard to imagine. Part A restates only the lecture and slides and marks uncertain items with a question mark. Part B holds added explanations, prompts, the CARE memory key and flashcards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.7em 0;max-width:68ch}a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}.hero a{color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.flow>div{border:3px solid #fff;border-radius:8px;padding:18px}
+.flow h3{margin-bottom:12px}.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{background:#fff;color:#111318;border-radius:5px;padding:10px 14px;line-height:1.4;margin:0}
+.flow li b{display:block}.flow .hot{background:var(--yel)}
+.loop{font-weight:600;margin:12px 0 0}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 0;font-weight:600;font-size:14px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+.p p:first-child{margin-top:0}.t{font-size:14px}
+.plain{background:var(--soft);padding:12px 16px;border-radius:4px}
+.b2{background:var(--soft)}
+.guess{list-style:none;padding:0;margin:28px 0 0;max-width:none}
+.guess li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.guess>li>b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}
+.guess strong{font-size:20px}
+li{margin:.4em 0}ol,ul{padding-left:1.3em;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+@media(max-width:760px){.flow,.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}td:first-child{font-size:18px}}
+.u{background:var(--yel);color:#111318;border-radius:3px;padding:0 4px;white-space:nowrap}.tag{display:inline-block;background:var(--slab);color:#fff;font-weight:600;padding:6px 14px;border-radius:4px;margin:0 0 26px}.sp{margin-top:32px}.p ul{margin:0}.p li:first-child{margin-top:0}td .t{font-weight:400;white-space:nowrap}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>Copyright, creators and the future: lecture 9 notes</h1>
+<p>Stanford CS193T, “Thinking with AI” (autumn 2026), taught by Cynthia Bailey. The page has two separate halves, so you always know whose words you are reading.</p><p>This is the last lecture. It mentions racism, fake intimate images and child abuse. These notes keep those parts short.</p>
+<div class="flow"><div><h3>Part A: the lecturer</h3><ol><li><b>Only what was said or shown</b>Restated from the captions and the slides visible in the video. No added examples.</li><li class="hot"><b>(?) means not certain</b>A name, term or number that no slide seen confirms, or where the sources disagree.</li></ol></div>
+<div><h3>Part B: study help by Claude</h3><ol><li><b>Not from the lecture</b>Plain explanations, comparisons, ready-to-use prompts, the memory key and flashcards. Do not quote these as the lecturer’s words.</li></ol></div></div>
+</div></header>
+<nav aria-label="Contents"><div><a href="../">All lessons</a><a href="#summary">A1. Summary</a><a href="#parts-a">A2. Part by part</a><a href="#lessons-a">A3. Her advice</a><a href="#check">A4. Names and terms</a><a href="#explain">B1. Explanation</a><a href="#lessons-b">B2. Lessons</a><a href="#remember">B3. Memory key</a><a href="#cards">B4. Flashcards</a></div></nav>
+<main>
+<div class="band"><div class="in">
+<p class="tag">Part A. From the lecture</p>
+<div id="summary"><h2>A1. Summary</h2><div id="sm"></div></div>
+<div id="parts-a" class="gap"><h2>A2. The lecture, part by part</h2><div id="pa"></div></div>
+<div id="lessons-a" class="gap"><h2>A3. Advice from the lecturer</h2><ul id="adv"></ul></div>
+<div id="check" class="gap"><h2>A4. Names, terms and numbers checked</h2>
+<p>These were checked against slides that appear in the video, sampled every 20 seconds. When the camera shows the lecturer or a slide changes quickly, some text may have been missed. The audio itself was not listened to, and claims were not checked against outside sources.</p>
+<h3 class="sp">Not certain (?)</h3><table><thead><tr><th>Item</th><th>What the source shows</th><th>What it probably means</th></tr></thead><tbody id="un"></tbody></table>
+<h3 class="sp">Confirmed on a slide</h3><table><thead><tr><th>Item</th><th>Where</th><th>Meaning (Claude’s explanation)</th></tr></thead><tbody id="ok"></tbody></table></div>
+</div></div>
+
+<div class="band b2"><div class="in"><p class="tag">Part B. Added by Claude, not from the lecture</p>
+<div id="explain"><h2>B1. Explanation in plain words</h2><p>These comparisons are Claude’s own. The lecturer did not use them.</p>
+<table><thead><tr><th>Idea</th><th>Think of it like this</th></tr></thead><tbody id="ex"></tbody></table></div>
+<div id="lessons-b" class="gap"><h2>B2. Lessons for daily work</h2><p>Claude wrote these prompts and tips, based on the ideas in Part A. Replace the words in [brackets].</p>
+<table><thead><tr><th>When</th><th>Try this</th></tr></thead><tbody id="les"></tbody></table></div>
+<div id="remember" class="gap"><h2>B3. Remember it with one word: CARE</h2><ol class="guess" id="ky"></ol></div>
+<div id="cards" class="gap"><h2>B4. Flashcards and review plan</h2><p>Say the answer aloud, then open the card. Review today, tomorrow, on day 3 and on day 7, about 10 minutes each time.</p><div id="fc"></div></div>
+</div></div></main>
+<footer class="band hero"><div class="in" style="font-size:14px">Source for Part A: <a href="https://www.youtube.com/watch?v=QCv-HMzsJ9U">AI & Copyright: Training Data, Fair Use & Creators, Stanford CS193T Lecture 9</a>, Stanford Online. Restated, not a word-for-word transcript. <a href="../lesson-8-en/">Lesson 8 notes</a></div></footer>
+<script>{
+const D={n:9,v:'QCv-HMzsJ9U',h1:'Copyright, creators and the future: lecture 9 notes',by:'taught by Cynthia Bailey',src:'AI & Copyright: Training Data, Fair Use & Creators, Stanford CS193T Lecture 9',who:'the lecturer',
+card:'Who owns what in the age of AI, what creators ask for, and why fast growth is hard to imagine.',
+note:'This is the last lecture. It mentions racism, fake intimate images and child abuse. These notes keep those parts short.',
+sum:['AI is built on the work of many people. The lecture begins with David Harold Blackwell, the mathematician whose name is on NVIDIA’s most powerful AI chips.','AI companies train on huge amounts of copyrighted work. About 150 lawsuits are in progress or decided, and the answers are not yet settled.','In the United States, most original human work is protected as soon as it is recorded in some form. Work made only by AI is generally not.','Many creators ask for three things: consent, credit and compensation.','AI ability is growing at a speed people find hard to imagine, and laws move slowly. She admits that she does not know the future, and chooses to hold on to a love of people and what they create.'],
+parts:[
+['Understanding, not only proof','1:07',['She begins with a Blackwell quote: he cared about understanding more than research.','She links it to recent news. A mathematician at Anthropic used Claude to produce a proof of the Riemann hypothesis, a famous open problem.','The proof was checked by software. In readable form it would be about 250,000 pages, and no person fully understands it yet.']],
+['Blackwell chips and GPUs','4:06',['A GPU was designed for graphics. The same kind of mathematics is used to train AI.','Data centers hold huge numbers of these chips, so they need much electricity and cooling.','The US bans the sale of Blackwell chips to 21 countries.']],
+['David Harold Blackwell','9:04',['He lived from 1919 to 2010. He worked in mathematics, statistics and game theory.','Berkeley planned to hire him in 1942, then withdrew because of racism. He was hired there 12 years later, in 1954.','His family could not get the usual housing and camped in a park for two months.','She asks how our choices about AI can honour his life, since AI can repeat and strengthen racial discrimination found in its data.']],
+['Copyright and AI training','15:55',['The idea of copyright is in the US Constitution. The details are in ordinary laws, which Congress can change.','There are about 150 lawsuits against AI companies, and most are still open.','At least one court decided that training is fair use. Anthropic settled another case for 1.5 billion dollars, about 3,000 dollars per eligible book.','Fair use is a US idea. Rules differ between countries.','Nick Clegg, formerly of Meta, argued that asking everyone first is not workable.']],
+['What is protected in the US?','23:20',['<b>Protected:</b> human poems, photos, paintings, music, video, software, and even longer messages and comments.','<b>Not protected:</b> very short messages, laws written by Congress, and works made by AI alone.','A mix of human and AI work can be a grey area.','Material on a .gov website is not always free to use, because some of it belongs to others.']],
+['Who will pay for the facts?','29:31',['Journalism matters for democracy, and about 80 journalists are killed each year.','If people ask an AI instead of visiting the source, news and review sites lose income.','A student points out that Google’s AI summaries may also reduce its own advertising. Links to sources help, but very few people click on them.']],
+['The three Cs','33:53',['The US Copyright Office received over 10,000 public comments.','Novelist Heidi Bond, who writes as Courtney Milan, named three wishes.','<b>Consent:</b> a choice to join or leave training. <b>Credit:</b> openness about which works were used. <b>Compensation:</b> a share of the profits.','Creators do not all agree. Actors and screenwriters, for example, can see things differently.']],
+['Deepfakes and your own image','43:50',['A deepfake is realistic but fake video, image or audio.','Non-consensual intimate imagery (NCII) means sexual or nude images made without the person’s agreement.','The right of publicity controls commercial use of your name, image and voice. It exists in some states, but not nationwide.','It does not cover all harm, because much abuse is not commercial. Two bills in Congress are the DEFIANCE Act and the NO FAKES Act.']],
+['What exponential growth really means','49:47',['It does not simply mean very fast. It means that the speed of growth is itself growing.','Growing 4 inches every day is steady. Growing 4, then 8, then 16, then 32 is exponential.','Moore’s law says, roughly, that computers become twice as fast every two years.','AI ability may double every five to six months (?), though ability is hard to measure.']],
+['From wrong numbers to hard mathematics','56:50',['In July 2024 a chatbot said that 1.11 is bigger than 1.9. In November 2026 AI was in the news for the Riemann hypothesis.','If growth continues this way, the next change of that size could take one year, then six months, then three.','Laws can be too slow. Advice such as counting fingers in fake images is old before it reaches the public.']],
+['When fake looks real','1:02:42',['News organizations find it hard to check videos sent by the public.','Child protection experts reported in early 2024 that some AI-made abuse images could no longer be told from real ones.','This can waste time needed to rescue real children. Some images also harm real victims again.']],
+['Facing an uncertain future','1:08:33',['Asked what this means for our future, she says openly that she does not know. She doubts anyone who sounds certain.','Her own answer is to love people and what they create. She goes to more live performances, buys art directly from artists and listens to people’s stories.','She quotes John Steinbeck’s East of Eden on the value of the human soul.']],
+['Where to learn next','1:11:58',['She suggests Stanford courses on AI policy, basic programming, vibe coding, AI agents and AI safety.','Lectures for some courses are free on YouTube.']]],
+adv:[['Try to understand, not only to get a result.','1:32'],['Think about the people whose work made AI possible.','15:34'],['Remember that copyright laws can be changed.','16:56'],['Do not assume that everything on a .gov site is free to use.','26:51'],['Open the sources behind an AI answer.','41:29'],['Take part if you care about these laws.','47:55'],['Plan for AI that changes quickly.','59:58'],['Doubt anyone who is certain about the future.','1:09:46'],['Spend time with people and their art.','1:10:29']],
+un:[['November 20 (?) 3:16','Spoken only. The slide says “last week”.','The date of the news about the proof.'],['Riemann hypothesis open for about a century (?) 58:07','She says “around a century”.','It was first stated in 1859, so more than 160 years.'],['AI doubles every 5 to 6 months (?) 56:08','On the slide, which also says ability is hard to define. No source is shown.','An estimate, not a law of nature. The two-year example that follows is an illustration, not the same calculation.'],['“Year one to year two, speed grows four” (?) 53:37','Unclear in the captions.','She is showing repeated doubling. The slide gives the clearer version.'],['Trillion-dollar IPO (?) 19:52','Spoken only.','IPO: a company selling shares to the public for the first time. She refers to Anthropic.'],['Copyright Office decision in 2023 or 2024 (?) 27:30','Spoken only. She says “I believe”.','Its guidance on works made by AI. Check the Office’s website for the exact text.'],['Work by AI is not protected for “anyone” (?) 27:43','Spoken as a general rule, then softened for mixed work.','This is the US position she describes. Other countries, including Vietnam, may differ.'],['A news story about the head of NVIDIA (?) 7:38','She describes recent personal allegations, partly shown on a slide.','Left out on purpose. It concerns private lives and is not needed for the lesson.']],
+ok:[['GPU','4:08','Bộ xử lý đồ họa. A chip that does many calculations at once.'],['David Harold Blackwell (1919–2010)','9:08','The mathematician NVIDIA’s chips are named after.'],['Riemann hypothesis','2:08','Giả thuyết Riemann. A famous problem about prime numbers. The slide names the mathematician as Levent Alpöge.'],['Markov chains, Bayesian methods','9:08','Areas of probability used in AI. He studied the first and wrote a textbook on the second.'],['The Green Book','13:48','A guide that helped Black travellers find safe places to stay.'],['About 150 lawsuits','17:28','Copyright cases against AI companies.'],['Bartz v. Anthropic, $1.5 billion','17:28','A settlement with authors, about $3,000 per eligible book.'],['Fair use','17:28','Sử dụng hợp lý. A US rule that allows some use without permission.'],['Nick Clegg','21:48','A former UK deputy prime minister who later worked for Meta.'],['Consent, credit, compensation','34:08','Đồng ý, ghi nhận, trả công.'],['Heidi Bond (Courtney Milan)','34:08','A novelist and former lawyer.'],['Deepfake, NCII','44:08','Nội dung giả như thật, và hình ảnh riêng tư không có sự đồng ý.'],['Right of publicity','44:08','Quyền đối với hình ảnh cá nhân. Control over commercial use of your identity.'],['DEFIANCE Act, NO FAKES Act','44:08','US bills on intimate deepfakes and on a national right of publicity.'],['East of Eden (1952)','1:11:28','A novel by John Steinbeck.'],['Albert Bartlett','49:48','A physicist who taught about exponential growth.'],['Exponential growth','49:48','Tăng trưởng theo cấp số nhân. The speed of growth also grows.'],['Moore’s law','53:08','Định luật Moore. The slide notes that it is really about transistor numbers, every 18 to 24 months.'],['NCMEC CyberTipline','1:04:48','A US centre that receives reports of child exploitation.']],
+ex:[['Training on others’ work','A cook learns from thousands of family recipes and opens a famous restaurant. Should the families be asked, named or paid?'],['Fixed in some form','A song hummed in the shower is gone. The same song recorded on your phone is a work.'],['The three Cs','Borrowing a neighbour’s photo: ask, name the neighbour and share what you earn.'],['Exponential growth','A sheet of paper folded again and again. After a few folds it is still thin, then suddenly very thick.'],['Slow laws','Printing a map of a river that keeps moving.']],
+les:[['You make images or text with AI for work','Add your own real choices and edits, and keep your drafts. Ask a lawyer when ownership matters.'],['You want a certain style','“Describe a style using colours, mood and layout. Do not copy a living artist or a brand.”'],['You use someone else’s work','Check three things: do I have permission, did I name them, and should they be paid?'],['You use a photo or voice of a real person','Get written agreement first, and say clearly how AI will be used.'],['You read an AI answer about news','“Give me the original sources.” Then open at least one.'],['A video seems shocking','Look for the first source and a second trusted report before you share it.'],['You plan for next year','Write a plan for the need, not the tool. Check every three months what AI can do now.']],
+key:'CARE',keys:[['Consent first.','Ask before you use someone’s work or face.'],['Acknowledge the maker.','Give credit and show your sources.'],['Reward the work.','Think about fair payment.'],['Expect fast change.','Review your plans and rules often.']],
+fc:[['Who was David Harold Blackwell?','A mathematician and statistician whose name is used for NVIDIA’s AI chips.'],['Why are GPUs good for AI?','They are built for the same kind of mathematics that training needs.'],['Has US law fully decided whether AI training is fair use?','No. Most cases are still open.'],['Is a longer text message protected by US copyright?','Yes, if it is long enough to be original.'],['Is an image made only by AI protected in the US?','Generally no.'],['What are the three Cs?','Consent, credit and compensation.'],['Why does the right of publicity not stop all deepfake harm?','It covers commercial use only, and it is not nationwide.'],['What is exponential growth?','Growth in which the speed of growth also increases.'],['Why is it hard for law to keep up with AI?','By the time a rule is ready, the technology has changed.'],['What does she suggest in an uncertain future?','Hold on to a love of people and what they create.']]};
+const $=i=>document.getElementById(i),U='<b class="u">(?)</b>',u=x=>x.replaceAll('(?)',U);
+const tm=x=>x.split(':').reduce((s,n)=>s*60+ +n,0),link=(x,p='')=>`<a class="t" href="https://www.youtube.com/watch?v=${D.v}&t=${tm(x)}s">${p}${x}</a>`;
+const rows=(i,a)=>$(i).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${u(c)}</td>`).join('')}</tr>`).join('');
+$('sm').innerHTML=D.sum.map(x=>`<p>${u(x)}</p>`).join('');
+$('pa').innerHTML=D.parts.map(r=>`<section class="p"><div><h3>${u(r[0])}</h3>${link(r[1],'Watch from ')}</div><ul>${r[2].map(x=>`<li>${u(x)}</li>`).join('')}</ul></section>`).join('');
+$('adv').innerHTML=D.adv.map(r=>`<li>${u(r[0])} ${link(r[1])}</li>`).join('');
+rows('un',D.un.map(([a,b,c])=>[a.replace(/ ([\d:]+)$/,(m,t)=>' '+link(t)),b,c]));
+const T=(i,a)=>{if(a)rows(i,a.map(r=>[r[0],link(r[1]),r[2]]))};T('ok',D.ok);T('okx',D.okx);
+rows('ex',D.ex);rows('les',D.les);
+$('ky').innerHTML=D.keys.map((k,i)=>`<li><b>${D.key[i]}</b><span><strong>${k[0]}</strong><br>${k[1]}</span></li>`).join('');
+$('fc').innerHTML=D.fc.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('');
+}</script></body></html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CS193T lesson 8 notes</title>
+<meta name="claude:search" content="English study notes for lesson 8 of Stanford CS193T, Thinking with AI: Why learning with AI should take more effort, not less, and how to protect your skills and be open about AI use. Part A restates only the lecture and slides and marks uncertain items with a question mark. Part B holds added explanations, prompts, the SHARP memory key and flashcards.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1116);--ink:light-dark(#111318,#eef0f4);--dim:light-dark(#555b66,#aab1bd);--rule:light-dark(#d9dce2,#30353f);--blue:light-dark(#0a4be0,#7ea6ff);--slab:light-dark(#0a4be0,#0b2f8a);--yel:#ffc21a;--soft:light-dark(#fff3cc,#332a0c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}.in{max-width:1100px;margin:auto}
+h1,h2,h3{line-height:1.2;margin:0;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+p{margin:.7em 0;max-width:68ch}a{color:var(--blue)}
+a:focus-visible,summary:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.hero{background:var(--slab);color:#fff}.hero a{color:#fff}
+.flow{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;margin-top:28px}
+.flow>div{border:3px solid #fff;border-radius:8px;padding:18px}
+.flow h3{margin-bottom:12px}.flow ol{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.flow li{background:#fff;color:#111318;border-radius:5px;padding:10px 14px;line-height:1.4;margin:0}
+.flow li b{display:block}.flow .hot{background:var(--yel)}
+.loop{font-weight:600;margin:12px 0 0}
+nav{border-bottom:1px solid var(--rule);background:var(--bg)}
+nav div{display:flex;gap:clamp(12px,1.4vw,22px);padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;padding:12px 0;font-weight:600;font-size:14px;text-decoration:none}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
+.p{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px 36px;padding:28px 0;border-top:1px solid var(--rule)}
+.p p:first-child{margin-top:0}.t{font-size:14px}
+.plain{background:var(--soft);padding:12px 16px;border-radius:4px}
+.b2{background:var(--soft)}
+.guess{list-style:none;padding:0;margin:28px 0 0;max-width:none}
+.guess li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:0 10px;align-items:start;padding:12px 0;border-top:1px solid color-mix(in srgb,var(--ink) 22%,transparent)}
+.guess>li>b{font-size:52px;line-height:1;font-weight:800;color:var(--blue)}
+.guess strong{font-size:20px}
+li{margin:.4em 0}ol,ul{padding-left:1.3em;max-width:68ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;margin-top:18px}
+th,td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--rule)}
+th{font-size:14px;color:var(--dim)}td:first-child{font-weight:600}
+.gap{margin-top:52px}details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 0;font-weight:600}details p{margin:0 0 16px}
+@media(max-width:760px){.flow,.p{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){thead{display:none}tr{display:grid;padding:12px 0;border-bottom:1px solid var(--rule)}td{border:0;padding:3px 0}td:first-child{font-size:18px}}
+.u{background:var(--yel);color:#111318;border-radius:3px;padding:0 4px;white-space:nowrap}.tag{display:inline-block;background:var(--slab);color:#fff;font-weight:600;padding:6px 14px;border-radius:4px;margin:0 0 26px}.sp{margin-top:32px}.p ul{margin:0}.p li:first-child{margin-top:0}td .t{font-weight:400;white-space:nowrap}
+</style></head><body>
+<header class="band hero"><div class="in">
+<h1>Staying sharp when you learn with AI: lecture 8 notes</h1>
+<p>Stanford CS193T, “Thinking with AI” (autumn 2026), taught by Cynthia Bailey. The page has two separate halves, so you always know whose words you are reading.</p>
+<div class="flow"><div><h3>Part A: the lecturer</h3><ol><li><b>Only what was said or shown</b>Restated from the captions and the slides visible in the video. No added examples.</li><li class="hot"><b>(?) means not certain</b>A name, term or number that no slide seen confirms, or where the sources disagree.</li></ol></div>
+<div><h3>Part B: study help by Claude</h3><ol><li><b>Not from the lecture</b>Plain explanations, comparisons, ready-to-use prompts, the memory key and flashcards. Do not quote these as the lecturer’s words.</li></ol></div></div>
+</div></header>
+<nav aria-label="Contents"><div><a href="../">All lessons</a><a href="#summary">A1. Summary</a><a href="#parts-a">A2. Part by part</a><a href="#lessons-a">A3. Her advice</a><a href="#check">A4. Names and terms</a><a href="#explain">B1. Explanation</a><a href="#lessons-b">B2. Lessons</a><a href="#remember">B3. Memory key</a><a href="#cards">B4. Flashcards</a></div></nav>
+<main>
+<div class="band"><div class="in">
+<p class="tag">Part A. From the lecture</p>
+<div id="summary"><h2>A1. Summary</h2><div id="sm"></div></div>
+<div id="parts-a" class="gap"><h2>A2. The lecture, part by part</h2><div id="pa"></div></div>
+<div id="lessons-a" class="gap"><h2>A3. Advice from the lecturer</h2><ul id="adv"></ul></div>
+<div id="check" class="gap"><h2>A4. Names, terms and numbers checked</h2>
+<p>These were checked against slides that appear in the video, sampled every 20 seconds. When the camera shows the lecturer or a slide changes quickly, some text may have been missed. The audio itself was not listened to, and claims were not checked against outside sources.</p>
+<h3 class="sp">Not certain (?)</h3><table><thead><tr><th>Item</th><th>What the source shows</th><th>What it probably means</th></tr></thead><tbody id="un"></tbody></table>
+<h3 class="sp">Confirmed on a slide</h3><table><thead><tr><th>Item</th><th>Where</th><th>Meaning (Claude’s explanation)</th></tr></thead><tbody id="ok"></tbody></table></div>
+</div></div>
+
+<div class="band b2"><div class="in"><p class="tag">Part B. Added by Claude, not from the lecture</p>
+<div id="explain"><h2>B1. Explanation in plain words</h2><p>These comparisons are Claude’s own. The lecturer did not use them.</p>
+<table><thead><tr><th>Idea</th><th>Think of it like this</th></tr></thead><tbody id="ex"></tbody></table></div>
+<div id="lessons-b" class="gap"><h2>B2. Lessons for daily work</h2><p>Claude wrote these prompts and tips, based on the ideas in Part A. Replace the words in [brackets].</p>
+<table><thead><tr><th>When</th><th>Try this</th></tr></thead><tbody id="les"></tbody></table></div>
+<div id="remember" class="gap"><h2>B3. Remember it with one word: SHARP</h2><ol class="guess" id="ky"></ol></div>
+<div id="cards" class="gap"><h2>B4. Flashcards and review plan</h2><p>Say the answer aloud, then open the card. Review today, tomorrow, on day 3 and on day 7, about 10 minutes each time.</p><div id="fc"></div></div>
+</div></div></main>
+<footer class="band hero"><div class="in" style="font-size:14px">Source for Part A: <a href="https://www.youtube.com/watch?v=RMt6D0oxBDg">Staying Sharp: How to Use AI for Learning, Stanford CS193T Lecture 8</a>, Stanford Online. Restated, not a word-for-word transcript. <a href="../lesson-7-en/">Lesson 7 notes</a> · <a href="../lesson-9-en/">Lesson 9 notes</a></div></footer>
+<script>{
+const D={n:8,v:'RMt6D0oxBDg',h1:'Staying sharp when you learn with AI: lecture 8 notes',by:'taught by Cynthia Bailey',src:'Staying Sharp: How to Use AI for Learning, Stanford CS193T Lecture 8',who:'the lecturer',
+card:'Why learning with AI should take more effort, not less, and how to protect your skills and be open about AI use.',
+sum:['AI can erase learning or support it. Her guideline is surprising: to learn as much as possible, your use of AI should make you spend more time, work harder and struggle more.','Learning comes only from what the learner does and thinks. Understanding a solution is not the same as being able to produce it.','Some difficulty is useful. Struggle, and the surprise of being wrong, help the brain change.','Choose the skills that matter to you and set red lines that AI will not cross. Keep a simple log of what you hand over.','Be open about your AI use, and be specific. Communities need shared rules so that honesty is normal, not embarrassing.'],
+parts:[
+['Roles AI can play in learning','1:03',['The simplest role is doing the assignment for you, which erases learning.','Better roles include practice questions, feedback, debate partner, concept explainer, finding sources and support for accessibility.','A student suggested using AI closely on the first practice exam, less on the second, and not at all on the last.']],
+['The personal trainer guideline','5:25',['Good use of AI for learning should mean more time, more effort and more struggle than without it.','A good personal trainer makes you exercise more often and push harder. Judge your AI tools the same way.']],
+['Only the learner can do the learning','7:49',['She quotes Herbert Simon: learning results from what the student does and thinks. A teacher can only influence that.']],
+['Bloom’s taxonomy','9:01',['Benjamin Bloom described levels of learning in 1956. They were revised in 2001.','From the bottom: remember, understand, apply, analyze, evaluate, create.','Ask not only which topic you need, but which level.','A common mistake is reading a solution, understanding it and feeling ready. The exam asks you to apply it.']],
+['The hidden value of making your own practice exam','14:10',['Without AI, students had to analyze the course, judge what mattered, create questions and check their own answers.','If AI makes the practice exam, you may only understand and apply.','This use seems responsible, yet it removes the higher levels. Often neither teacher nor student notices.']],
+['What teachers and students can do','20:10',['Teachers should think about why each task exists, explain it and be willing to change.','Students should remember that the finished product was never the point. She already has thousands of copies of the same student game.','Look for the purpose behind an instruction. If it is not clear, ask.']],
+['Transfer','27:27',['Transfer is using an idea from one situation in a different one. Good transfer is part of being an expert.','Ask AI for many examples that look different but use the same skill. Then ask for a mix, and decide yourself which skill fits.']],
+['Productive struggle and expectation failure','29:53',['Time that feels wasted can be a necessary part of learning.','Panic and fear block learning, but a little discomfort helps.','Expectation failure is the moment you were sure and find out you were wrong. The brain is then ready to learn.']],
+['Prompts that make you work harder','34:13',['Ask for the weakest parts of your draft, but no fixes.','Ask to be interviewed until you reach the limit of what you know.','Ask for relevant sources you missed, or more advanced readings.','Practise a tough interview, or predict what a strict critic would say.']],
+['Define your goals and red lines','37:53',['Even when a whole team uses the same AI tools, some people produce far more and better work. What the human brings still matters.','Ask people in the career you want which skills they still rely on. Protect those. Other skills may be less important to you.','Set red lines for personal life too. One former student let AI entertain friends in group chats.']],
+['An AI dependency log','42:43',['Keep a light record of the tasks you give to AI, and review it from time to time.','Ask which skills may be fading, which are not growing, and which higher levels you no longer practise.']],
+['The same use, a different effect','45:23',['An expert with 30 years of practice and a beginner may each use AI five times for the same code. The risk is much greater for the beginner.','Responsible use changes as your experience grows. Experts can also lose skills after a year of not using them.']],
+['Disclosing AI use','49:43',['If people would be upset to learn that you used AI for something, that is a sign not to do it.','Name the model and version. Say exactly what it did, note ethical issues, take responsibility and explain how you checked the work.','She discloses one AI-made image in her slides, created with Google Nano Banana 2.1.']],
+['Shared rules and open companies','55:03',['If only one person discloses, it can feel shameful. Shared rules make it fair for everyone.','Teachers who ask students to disclose should also label AI use in their own materials.','AI companies could share more. Model cards, an idea from Margaret Mitchell and Timnit Gebru (?), work like nutrition labels for AI models.']]],
+adv:[['Use AI in ways that make you think more.','5:31'],['Ask which level of learning you need.','10:11'],['Solve the problem before you look at the solution.','12:14'],['Find the purpose behind each task.','24:01'],['Practise one skill in many different situations.','29:04'],['Do not remove useful struggle in the name of saving time.','31:34'],['Ask AI to point out weak parts, not to fix them.','34:42'],['Set red lines at work and in private life.','41:05'],['Keep an AI dependency log and review it.','43:54'],['Say which AI you used, and for what.','52:40'],['Help your community create rules for disclosure.','55:03']],
+un:[['Margaret Mitchell and Timnit Gebru (?) 58:38','Spoken only. The slide explains model cards but gives no names.','AI ethics researchers who worked at Google.'],['“Arrillaga” (?) 6:43','Captions only.','A sports centre at Stanford.'],['“ChatGPT-4 CoPilot” (?) 54:13','In a sample disclosure on the slide, taken from Scandinavian University Press.','Two product names together. Your own disclosure should give the exact model and version.'],['Skills fading after a year (?) 48:07','Reported from friends and former students.','Personal reports, not a study.'],['Great differences between people with the same AI tools (?) 38:55','From her own interviews with software engineers. No figures are given.','An observation, not a measured result.'],['“Just the right amount of shame” (?) 32:40','Spoken only, with no source given.','Her description of mild discomfort. It is not advice to shame learners.']],
+ok:[['As You Like It (c. 1599)','1:08','A Shakespeare play. The slide quotes “All the world’s a stage”.'],['Herbert Simon','8:28','A founder of cognitive science. The slide cites How Learning Works, by Ambrose et al. (2010).'],['Bloom’s taxonomy (1956, revised 2001)','9:28','Thang nhận thức Bloom. Six levels of learning.'],['Remember, understand, apply, analyze, evaluate, create','9:28','Nhớ, hiểu, vận dụng, phân tích, đánh giá, sáng tạo.'],['Transfer','27:28','Chuyển giao kỹ năng. Using a skill in a new situation.'],['Productive struggle','30:08','Vật lộn có ích. Difficulty that helps you learn.'],['Expectation failure','30:08','Vỡ kỳ vọng. The surprise of being wrong when you felt sure.'],['The Sound of Music (1965)','34:08','A musical film. The slide quotes the song “I Have Confidence”.'],['Red lines','38:08','Lằn ranh đỏ. Things you will not let AI do.'],['AI dependency log','44:08','Nhật ký phụ thuộc AI. A light record of the tasks you give to AI.'],['Over 30 years, about 10,000 students','46:28','Her coding and teaching experience, used in the comparison with a beginner.'],['The Scarlet Letter (1850)','49:48','A novel by Nathaniel Hawthorne about public shame and honesty.'],['Google Nano Banana 2.1','51:28','The AI image tool behind the one AI-made picture in the course slides.'],['Model card','58:08','Thẻ thông tin mô hình. A document on how a model was trained, tested and meant to be used.']],
+ex:[['Learning with AI','A bicycle with a small motor helps you go further. Turn the motor to full, and your legs stop working.'],['Understand and apply','Watching a cooking video is not the same as cooking dinner.'],['Transfer','You learned to drive in one car. Can you drive another?'],['Expectation failure','Missing a step in the dark. You remember that stair for a long time.'],['Dependency log','A bank statement for your skills. It shows where you spend and what is running low.'],['Disclosure','A label that says “made with nuts”. It is not a confession. It helps people decide.']],
+les:[['Learning something new','“Do not give me the answer. Ask me one question at a time, and give a small hint only if I am stuck.”'],['Checking that you understand','“Give me three problems. Wait for my answers. Then show me where my thinking went wrong.”'],['Building transfer','“Give me five situations that use the same idea in different fields. Do not name the idea.”'],['Improving a draft','“Here is my draft. Name the three weakest parts and why. Do not rewrite anything.”'],['Preparing for a hard meeting','“Play a strict listener. Ask me the 10 toughest questions, one at a time.”'],['Weekly log, five minutes','Write three lines: what I gave to AI, what I still did myself, and what I want to do without AI next week.'],['Disclosure line','“I used [model and version] to [task]. I checked [what] by [how]. I am responsible for the content.”']],
+key:'SHARP',keys:[['Struggle a little.','Useful difficulty is part of learning.'],['Hold your red lines.','Choose the skills you will not hand over.'],['Aim for a higher level.','Go beyond understanding: apply, analyze, create.'],['Record what you hand over.','Keep a short AI log.'],['Publish how you used AI.','Name the tool, the task and your checks.']],
+fc:[['What is her guideline for learning with AI?','It should make you spend more time, work harder and struggle more.'],['Where does learning come from?','Only from what the learner does and thinks.'],['What are Bloom’s six levels?','Remember, understand, apply, analyze, evaluate and create.'],['Why is reading a solution not enough?','It shows that you understand, not that you can apply.'],['What do you lose when AI writes your practice exam?','The work of analyzing, judging and creating the questions.'],['What is transfer?','Using a skill in a situation that looks different.'],['What is expectation failure?','The surprise of being wrong when you felt sure.'],['What goes in an AI dependency log?','The tasks you give to AI, so you can see which skills may fade.'],['Why can the same AI use be riskier for a beginner?','A beginner has not built the skill yet.'],['What should a good disclosure include?','Model and version, exact use, ethical issues, responsibility and checks.'],['What is a model card?','A document about a model’s data, tests and intended use, like a nutrition label.']]};
+const $=i=>document.getElementById(i),U='<b class="u">(?)</b>',u=x=>x.replaceAll('(?)',U);
+const tm=x=>x.split(':').reduce((s,n)=>s*60+ +n,0),link=(x,p='')=>`<a class="t" href="https://www.youtube.com/watch?v=${D.v}&t=${tm(x)}s">${p}${x}</a>`;
+const rows=(i,a)=>$(i).innerHTML=a.map(r=>`<tr>${r.map(c=>`<td>${u(c)}</td>`).join('')}</tr>`).join('');
+$('sm').innerHTML=D.sum.map(x=>`<p>${u(x)}</p>`).join('');
+$('pa').innerHTML=D.parts.map(r=>`<section class="p"><div><h3>${u(r[0])}</h3>${link(r[1],'Watch from ')}</div><ul>${r[2].map(x=>`<li>${u(x)}</li>`).join('')}</ul></section>`).join('');
+$('adv').innerHTML=D.adv.map(r=>`<li>${u(r[0])} ${link(r[1])}</li>`).join('');
+rows('un',D.un.map(([a,b,c])=>[a.replace(/ ([\d:]+)$/,(m,t)=>' '+link(t)),b,c]));
+const T=(i,a)=>{if(a)rows(i,a.map(r=>[r[0],link(r[1]),r[2]]))};T('ok',D.ok);T('okx',D.okx);
+rows('ex',D.ex);rows('les',D.les);
+$('ky').innerHTML=D.keys.map((k,i)=>`<li><b>${D.key[i]}</b><span><strong>${k[0]}</strong><br>${k[1]}</span></li>`).join('');
+$('fc').innerHTML=D.fc.map(r=>`<details><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join('');
+}</script></body></html>
